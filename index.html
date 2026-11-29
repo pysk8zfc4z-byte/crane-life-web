@@ -21,8 +21,8 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="クレーン生活">
-  <script type="module" crossorigin src="./assets/index-C1mt590X.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-4Mfqi9O4.css">
+  <script type="module" crossorigin src="./assets/index-DWwEPA05.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DrVOFtQ5.css">
 </head>
 <body>
   <!-- ホーム（初期画面。src/ui/home.ts）：入口は クレーンゲーム・メダルゲーム・ビデオゲーム -->
@@ -289,8 +289,8 @@
       <li data-kinds="smartball"><b>緑を長く押して、離すと打つ</b><small>長いほど強く、左まで回る</small></li>
       <li data-kinds="smartball"><b>穴の数字の枚数がもらえる</b><small>弱いと戻ってくる（打ち直しはタダ）</small></li>
       <li data-kinds="slot"><b>緑でレバー（メダル3枚）</b><small>リプレイがそろうと次はタダ</small></li>
-      <li data-kinds="slot"><b>オレンジで左から1つずつ止める</b><small>真ん中の線にそろえばメダル</small></li>
-      <li data-kinds="slot"><b>ランプが光ったらボーナス</b><small>もちねこで BIG・肉球で REG</small></li>
+      <li data-kinds="slot"><b>オレンジで左から1つずつ止める</b><small>5本のラインのどれかにそろえばメダル</small></li>
+      <li data-kinds="slot"><b>ランプが光ったらボーナス</b><small>7を3つでBIG・BARを3つでREG</small></li>
       <li data-kinds="hook bridge tako plush rod timer"><b>光った取り出し口をタップ</b><small>棚に飾るか、売る</small></li>
       <li data-kinds="race"><b>札をタップしてメダルを賭ける</b><small>単勝＝1着を当てる・2連複＝1着と2着の組</small></li>
       <li data-kinds="race"><b>緑で出走</b><small>賭けずに見るだけもできる。レース中の緑は早送り</small></li>
@@ -338,12 +338,15 @@
         <li>10レースごとに「もちねこカップ」：調子の差が大きく、荒れやすい</li>
       </ul></details>
       <details data-kinds="slot"><summary>くわしく</summary><ul>
-        <li>すず 8枚・だんご 5枚・さくらもち 2枚（左のリールだけ）</li>
-        <li>BIG は20回・REG は8回、毎回すず14枚</li>
+        <li>有効ラインは 5 本（中・上・下・斜め 2 本）。同じ絵が 3 つ並べば役</li>
+        <li>ベル8枚・スイカ6枚・チェリー2枚（チェリーは左のリールの窓に出れば役）</li>
+        <li>スイカ・チェリー・7・BAR は、届く所で押さないと取りこぼす。ベルとリプレイは必ずそろう</li>
+        <li>BIG は20回・REG は8回、毎回ベル14枚</li>
         <li>ボーナスはそろえるまで続く。3回逃すと、次はどこで押してもそろう</li>
-        <li>超もち高確：ボーナスの後・さくらもちの後にときどき入る。10回のあいだボーナスが8倍当たりやすい</li>
-        <li>上の表示に肉球が3つ出る・真っ白に光る・真っ暗になる（フリーズ）は、どれもボーナス確定</li>
-      </ul></details>
+        <li>白雷高確：2択チャンスの当たり・チェリーの後にときどき入る。その間はボーナスが8倍当たりやすい</li>
+        <li>上の表示に雷紋が3つ出る・真っ白に光る・真っ暗になる（フリーズ）は、どれもボーナス確定</li>
+        <li>ボーナス中の「2択チャンス」：緑＝左・オレンジ＝右。当たると、ボーナスの後に白雷高確</li>
+      </ul><div id="slot-odds" class="odds"></div></details>
     </div>
     <ul class="howto-notes">
       <li data-kinds="hook bridge tako plush rod timer">景品が引っかかったら「店員さんを呼ぶ」（無料）</li>
