@@ -21,8 +21,8 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="クレーン生活">
-  <script type="module" crossorigin src="./assets/index-B4IUFl_g.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Ckg_TOvJ.css">
+  <script type="module" crossorigin src="./assets/index-Dj3MGMDB.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-4Mfqi9O4.css">
 </head>
 <body>
   <!-- ホーム（初期画面。src/ui/home.ts）：入口は クレーンゲーム・メダルゲーム・ビデオゲーム -->
@@ -109,6 +109,9 @@
       <div id="screen-freeze" class="screen-freeze" aria-hidden="true"><i class="pf-flash"></i><i class="pf-line"></i><i class="pf-star"></i><i class="pf-spike"></i></div>
       <output id="medal-rain" class="medal-rain" aria-live="polite"></output>
       <output id="prize-count" class="practice medal-count prize-count" hidden aria-live="polite">景品 0個</output>
+      <div id="race-bet" class="race-bet" hidden></div>
+      <div id="race-live" class="race-live" hidden aria-hidden="true"></div>
+      <output id="race-result" class="race-result" hidden aria-live="polite"></output>
       <button id="bet-open" class="practice bet" type="button" hidden aria-label="1発に賭けるメダルの数を替える">BET 1枚</button>
       <button id="auto-open" class="practice auto" type="button" hidden aria-pressed="false" aria-label="メダルを自動で入れる（もう一度押すと止まる）">オート</button>
     </main>
@@ -267,7 +270,7 @@
          店のきまり（今日のサービス・買取・お小遣い・借金）は、それぞれの画面（一言・棚・お金のシート・お金切れの画面）に出るので、ここには並べない -->
     <ol class="howto">
       <li data-kinds="hook bridge tako plush rod timer"><b>コインを入れる</b><small>¥100で1回・¥500で6回</small></li>
-      <li data-kinds="pusher tower croon plinko smartball slot"><b>コインを入れる</b><small>¥100でメダル10枚分（メダルの台で共通）</small></li>
+      <li data-kinds="pusher tower croon plinko smartball slot race"><b>コインを入れる</b><small>¥100でメダル10枚分（メダルの台で共通）</small></li>
       <li data-kinds="hook bridge tako plush rod"><b><i class="dot dot-x"></i>緑（→）：押している間、右へ</b><small>離すと止まる</small></li>
       <li data-kinds="hook bridge tako plush"><b><i class="dot dot-z"></i>オレンジ（↑）：押している間、奥へ</b><small>離すと下がる</small></li>
       <li data-kinds="hook"><b>リングをフックに掛ける</b><small>板を持ち上げると、景品が落ちる</small></li>
@@ -289,7 +292,10 @@
       <li data-kinds="slot"><b>オレンジで左から1つずつ止める</b><small>真ん中の線にそろえばメダル</small></li>
       <li data-kinds="slot"><b>ランプが光ったらボーナス</b><small>もちねこで BIG・肉球で REG</small></li>
       <li data-kinds="hook bridge tako plush rod timer"><b>光った取り出し口をタップ</b><small>棚に飾るか、売る</small></li>
-      <li data-kinds="pusher tower croon plinko smartball slot"><b>メダルは「交換所」で景品に</b><small>台から景品は出ない</small></li>
+      <li data-kinds="race"><b>札をタップしてメダルを賭ける</b><small>単勝＝1着を当てる・2連複＝1着と2着の組</small></li>
+      <li data-kinds="race"><b>緑で出走</b><small>賭けずに見るだけもできる。レース中の緑は早送り</small></li>
+      <li data-kinds="race"><b>当たれば 賭けた枚数 × オッズ</b><small>調子と脚質で予想しよう</small></li>
+      <li data-kinds="pusher tower croon plinko smartball slot race"><b>メダルは「交換所」で景品に</b><small>台から景品は出ない</small></li>
     </ol>
     <div class="howto-more">
       <details data-kinds="plush"><summary>くわしく</summary><ul>
@@ -324,6 +330,12 @@
       <details data-kinds="smartball"><summary>くわしく</summary><ul>
         <li>穴の数字：上の2段は 1・3、3段目は 12・15、下の段は 10・25</li>
         <li>強さは「打つ」のまわりの輪と、台の右のランプ（白い印は前の強さ）</li>
+      </ul></details>
+      <details data-kinds="race"><summary>くわしく</summary><ul>
+        <li>逃げ＝はじめ速い・先行＝前のほう・差し＝後半のびる・追込＝最後に一気</li>
+        <li>調子は 絶好調・好調・ふつう・不調。毎レース変わる</li>
+        <li>オッズは、同じ出走表を何千回も走らせた確率から決まる。結果は毎回ほんとうに走って決まる</li>
+        <li>10レースごとに「もちねこカップ」：調子の差が大きく、荒れやすい</li>
       </ul></details>
       <details data-kinds="slot"><summary>くわしく</summary><ul>
         <li>すず 8枚・だんご 5枚・さくらもち 2枚（左のリールだけ）</li>
