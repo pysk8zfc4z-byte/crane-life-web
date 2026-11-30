@@ -21,8 +21,8 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="クレーン生活">
-  <script type="module" crossorigin src="./assets/index-B6SSiQIN.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CMc6mylZ.css">
+  <script type="module" crossorigin src="./assets/index-CmG8jxcR.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D94qPmxR.css">
 </head>
 <body>
   <!-- ホーム（初期画面。src/ui/home.ts）：入口は クレーンゲーム・メダルゲーム・ビデオゲーム -->
@@ -340,8 +340,8 @@
       <details data-kinds="slot"><summary>くわしく</summary><ul>
         <li>有効ラインは 5 本（中・上・下・斜め 2 本）。同じ絵が 3 つ並べば役</li>
         <li>ベル8枚・スイカ6枚・チェリー2枚（チェリーは左のリールの窓に出れば役）</li>
-        <li>スイカ・チェリー・7・BAR は、届く所で押さないと取りこぼす（すべりは最大4コマ）。ベルとリプレイは必ずそろう</li>
-        <li>レア役：スイカは斜め＝弱・横一列＝強。チェリーは左の上か下＝弱、中と右にもチェリー＝強、左の真ん中＝中段チェリー</li>
+        <li>スイカとチェリーは、左のリールだけ狙う（届かないと取りこぼす。中と右はどこで押してもそろう）。7・BAR は 3 つとも狙う。ベルとリプレイは必ずそろう。すべりは最大4コマ</li>
+        <li>レア役：スイカは斜め＝弱・横一列＝強。チェリーは左の上か下＝弱、右にもチェリー＝強、左の真ん中＝中段チェリー</li>
         <li>レア役で状態が上がる：通常 → 白雷高確 → 白雷超高確。上の状態ほど、レア役でボーナスが当たる（取りこぼしても抽選は受けている）</li>
         <li>ボーナスの後は AT「雷槌乱舞」のチャンス（BIG 55%・REG 35%）。AT の間はベルを教えてくれて、メダルが増える</li>
         <li>AT はセットが続くたびに雷紋が 1 つ。3 つで「超・雷槌乱舞」（もっと続く）。AT の間の「連撃」は、当たるほどもらえるメダルが上がる</li>
@@ -353,6 +353,7 @@
         <li>上の表示に雷紋が3つ出る・真っ白に光る・真っ暗になる（フリーズ）は、どれもボーナス確定</li>
         <li>ボーナス中の「2択チャンス」：緑＝左・オレンジ＝右。当たると、ボーナス（AT）の後に白雷高確</li>
       </ul><div id="slot-odds" class="odds"></div></details>
+      <details data-kinds="slot" id="slot-reels-box"><summary>リール配列</summary><p class="reels-note">上が次に下りてくるコマ。止まった時の上・中・下も、この並びのとおり</p><div id="slot-reels" class="reels-chart"></div></details>
     </div>
     <ul class="howto-notes">
       <li data-kinds="hook bridge tako plush rod timer">景品が引っかかったら「店員さんを呼ぶ」（無料）</li>
