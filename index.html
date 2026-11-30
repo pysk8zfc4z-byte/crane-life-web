@@ -21,8 +21,8 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="クレーン生活">
-  <script type="module" crossorigin src="./assets/index-CUniyeVF.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DDfShh1I.css">
+  <script type="module" crossorigin src="./assets/index-Cvy3uLee.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-wndDYcLy.css">
 </head>
 <body>
   <!-- ホーム（初期画面。src/ui/home.ts）：入口は クレーンゲーム・メダルゲーム・ビデオゲーム -->
@@ -220,6 +220,10 @@
         <select id="pm-plays"></select>
         <label for="pm-minutes">1日の時間<small>画面を開いている時間</small></label>
         <select id="pm-minutes"></select>
+        <div class="pm-hide">
+          <p class="pm-hide-head">見せるゲーム<small>タップで隠す。暗い物は一覧に出ない</small></p>
+          <div id="pm-hide-list"></div>
+        </div>
         <div class="pm-actions"><button id="pm-change-pin" class="chip" type="button">パスワードを変える</button><button id="pm-turn-off" class="chip" type="button">保護者モードをやめる</button><button id="pm-done" class="chip" type="button">決定</button></div>
       </div>
       <p class="pm-note">忘れたらサイトのデータを消す（お金・景品も消える）</p>
@@ -293,7 +297,7 @@
       <li data-kinds="slot"><b>オレンジで左から1つずつ止める</b><small>5本のラインのどれかにそろえばメダル</small></li>
       <li data-kinds="slot"><b>ランプが光ったらボーナス</b><small>7を3つでBIG・BARを3つでREG</small></li>
       <li data-kinds="hook bridge tako plush rod timer"><b>光った取り出し口をタップ</b><small>棚に飾るか、売る</small></li>
-      <li data-kinds="race"><b>札をタップしてメダルを賭ける</b><small>単勝＝1着を当てる・2連複＝1着と2着の組</small></li>
+      <li data-kinds="race"><b>勝式を選んで、番号に印を付けて「ついか」</b><small>買い方はボートレースと同じ（単勝・複勝・2連単・2連複・ワイド・3連単・3連複）</small></li>
       <li data-kinds="race"><b>緑で出走</b><small>賭けずに見るだけもできる。レース中の緑は早送り</small></li>
       <li data-kinds="race"><b>当たれば 賭けた枚数 × オッズ</b><small>調子と脚質で予想しよう</small></li>
       <li data-kinds="pusher tower croon plinko smartball slot race"><b>メダルは「交換所」で景品に</b><small>台から景品は出ない</small></li>
@@ -333,6 +337,13 @@
         <li>強さは「打つ」のまわりの輪と、台の右のランプ（白い印は前の強さ）</li>
       </ul></details>
       <details data-kinds="race"><summary>くわしく</summary><ul>
+        <li>賭け方はボートレースと同じ 7 つ。単勝＝1着・複勝＝2着までに入る（6 艇なので 2 着まで）</li>
+        <li>2連単＝1・2着を着順どおり（30 通り）・2連複＝1・2着の組（15 通り）</li>
+        <li>拡連複（ワイド）＝3着までに入る 2匹。1 レースに当たりが 3 組ある</li>
+        <li>3連単＝1・2・3着を着順どおり（120 通り）・3連複＝1・2・3着の組（20 通り）</li>
+        <li>フォーメーション：1着・2着・3着の欄に好きなだけ印。1匹ずつなら 1点、1つの欄だけ 1匹にすれば「流し」</li>
+        <li>ボックス：選んだ匹の全部の組。3連単は 3匹で 6点・4匹で 24点、3連複は 4匹で 4点</li>
+        <li>賭けるメダル＝点数 × 1点の枚数。結果の札に、勝式ごとの当たりの組とオッズが出る</li>
         <li>逃げ＝はじめ速い・先行＝前のほう・差し＝後半のびる・追込＝最後に一気</li>
         <li>調子は 絶好調・好調・ふつう・不調。毎レース変わる</li>
         <li>オッズは、同じ出走表を何千回も走らせた確率から決まる。結果は毎回ほんとうに走って決まる</li>
