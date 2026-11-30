@@ -21,8 +21,8 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="クレーン生活">
-  <script type="module" crossorigin src="./assets/index-Ku1mSbn3.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-6t8PMMWI.css">
+  <script type="module" crossorigin src="./assets/index-DqNwmgbt.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DFhTQOGi.css">
 </head>
 <body>
   <!-- ホーム（初期画面。src/ui/home.ts）：入口は クレーンゲーム・メダルゲーム・ビデオゲーム -->
@@ -109,7 +109,6 @@
       <div id="screen-freeze" class="screen-freeze" aria-hidden="true"><i class="pf-flash"></i><i class="pf-line"></i><i class="pf-star"></i><i class="pf-spike"></i></div>
       <output id="medal-rain" class="medal-rain" aria-live="polite"></output>
       <output id="prize-count" class="practice medal-count prize-count" hidden aria-live="polite">景品 0個</output>
-      <output id="slot-count" class="slot-count" aria-label="データカウンター"></output>
       <div id="race-bet" class="race-bet" hidden></div>
       <div id="race-live" class="race-live" hidden aria-hidden="true"></div>
       <output id="race-result" class="race-result" hidden aria-live="polite"></output>
@@ -119,6 +118,7 @@
     </main>
 
     <footer class="deck">
+      <output id="slot-count" class="slot-count" aria-label="データカウンター"></output>
       <p id="slot-guide" class="slot-guide" aria-live="polite"></p>
       <div class="coins">
         <button id="coin-100" class="coin" type="button"><span>¥100</span><small>1回</small></button>
