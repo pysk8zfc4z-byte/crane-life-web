@@ -21,8 +21,8 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="クレーン生活">
-  <script type="module" crossorigin src="./assets/index-B63QAJet.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DFhTQOGi.css">
+  <script type="module" crossorigin src="./assets/index-CGPfr0kG.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BVHkTcNa.css">
 </head>
 <body>
   <!-- ホーム（初期画面。src/ui/home.ts）：入口は クレーンゲーム・メダルゲーム・ビデオゲーム -->
@@ -109,13 +109,15 @@
       <div id="screen-freeze" class="screen-freeze" aria-hidden="true"><i class="pf-flash"></i><i class="pf-line"></i><i class="pf-star"></i><i class="pf-spike"></i></div>
       <output id="medal-rain" class="medal-rain" aria-live="polite"></output>
       <output id="prize-count" class="practice medal-count prize-count" hidden aria-live="polite">景品 0個</output>
-      <div id="race-bet" class="race-bet" hidden></div>
-      <div id="race-live" class="race-live" hidden aria-hidden="true"></div>
-      <output id="race-result" class="race-result" hidden aria-live="polite"></output>
+      <div id="race-live" class="race-live" hidden aria-label="レースの順位"></div>
       <button id="bet-open" class="practice bet" type="button" hidden aria-label="1発に賭けるメダルの数を替える">BET 1枚</button>
       <button id="auto-open" class="practice auto" type="button" hidden aria-pressed="false" aria-label="メダルを自動で入れる（もう一度押すと止まる）">オート</button>
-      <button id="race-fast" class="practice race-fast" type="button" hidden aria-pressed="false" aria-label="レースを早送りにする（もう一度押すと戻る）">▶▶ 早送り</button>
     </main>
+
+    <section id="race-console" class="race-console" aria-label="もちねこレースの投票と結果" tabindex="0" hidden>
+      <div id="race-bet" class="race-bet" hidden></div>
+      <section id="race-result" class="race-result" hidden aria-label="レース結果" aria-live="polite"></section>
+    </section>
 
     <footer class="deck">
       <output id="slot-count" class="slot-count" aria-label="データカウンター"></output>
@@ -125,6 +127,7 @@
         <button id="coin-500" class="coin coin-bulk" type="button"><span>¥500</span><small>6回</small></button>
         <button id="staff" class="staff" type="button"><span>店員さんを呼ぶ</span><small id="service" class="service" hidden></small></button>
       </div>
+      <div id="race-speed" class="race-speed" role="group" aria-label="観戦速度" hidden></div>
       <div class="buttons">
         <button id="btn-x" class="arcade arcade-x" type="button" aria-label="右へ（押している間だけ動く）" disabled>
           <span class="cap" aria-hidden="true"><svg class="arrow" viewBox="0 0 100 100"><path d="M16 39 H54 V20 L86 50 L54 80 V61 H16 Z"/></svg><b id="btn-x-word" class="word">スタート</b></span>
