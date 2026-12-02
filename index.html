@@ -21,8 +21,8 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="クレーン生活">
-  <script type="module" crossorigin src="./assets/index-Do2v_HBX.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BVHkTcNa.css">
+  <script type="module" crossorigin src="./assets/index-BlzUwPQ-.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B_z-QhKF.css">
 </head>
 <body>
   <!-- ホーム（初期画面。src/ui/home.ts）：入口は クレーンゲーム・メダルゲーム・ビデオゲーム -->
@@ -65,7 +65,10 @@
     <section class="home-panel home-video" aria-label="一覧">
       <header class="home-top">
         <button class="home-back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>ホーム</button>
-        <span class="home-pill home-medal" aria-label="メダル"><i class="home-coin" aria-hidden="true"></i><b class="home-medals">0</b></span>
+        <span class="home-stats">
+          <button class="home-pill home-wallet" type="button" data-act="wallet" aria-label="所持金"><span class="home-yen">¥</span><b class="home-money">3,000</b></button>
+          <span class="home-pill home-medal" aria-label="メダル"><i class="home-coin" aria-hidden="true"></i><b class="home-medals">0</b></span>
+        </span>
       </header>
       <h2 class="vg-title"><small>VIDEO GAME</small>ビデオゲーム</h2>
       <p class="vg-note">1ゲーム ¥100。勝つ・クリアでメダル</p>
