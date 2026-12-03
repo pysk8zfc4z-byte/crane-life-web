@@ -21,8 +21,8 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="クレーン生活">
-  <script type="module" crossorigin src="./assets/index-C9SQ-eUO.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CFdF9u53.css">
+  <script type="module" crossorigin src="./assets/index-BrRNLDSQ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BpqtBxXN.css">
 </head>
 <body>
   <!-- ホーム（初期画面。src/ui/home.ts）：入口は クレーンゲーム・メダルゲーム・ビデオゲーム -->
@@ -53,6 +53,11 @@
         <button class="door" type="button" data-door="video" style="--ac: #5fdcff; --ac2: #b5f0ff">
           <span class="door-art" aria-hidden="true"></span>
           <span class="door-text"><small>VIDEO GAME</small><b>ビデオゲーム</b><span>リバーシ・数独など11本</span></span>
+          <span class="door-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
+        </button>
+        <button class="door" type="button" data-door="challenge" style="--ac: #6dffb0; --ac2: #c2ffdd">
+          <span class="door-art" aria-hidden="true"></span>
+          <span class="door-text"><small>CHALLENGE</small><b>チャレンジ</b><span>橋渡し・フック 各100ステージ</span></span>
           <span class="door-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
         </button>
       </nav>
@@ -95,6 +100,10 @@
         <button id="home-open" class="home-open" type="button" aria-label="ホームへ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1Z"/></svg></button>
         <button id="machine-open" class="machine-pick" type="button" aria-haspopup="dialog">
           <span class="pick-now"><small>いまの台</small><b class="pick-name"></b></span><small class="pick-note" hidden></small><span class="pick-change" aria-hidden="true">台を変える ▸</span>
+        </button>
+        <!-- チャレンジモード（src/ui/challengeSheet.ts）：いまの面。押すとステージ選び -->
+        <button id="challenge-open" class="machine-pick ch-pick" type="button" aria-haspopup="dialog" hidden>
+          <span class="pick-now"><small id="ch-pick-stage"></small><b class="pick-name" id="ch-pick-label"></b></span><small class="pick-note" id="ch-pick-moves" hidden></small><span class="pick-change" aria-hidden="true">ステージ ▸</span>
         </button>
       </div>
       <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -180,6 +189,9 @@
     <p class="shelf-note">メダルはメダルゲームで増やせる。円には戻らない</p>
   </dialog>
 
+  <!-- チャレンジモード：ステージ選びと、クリアの札（中身は src/ui/challengeSheet.ts が作る） -->
+  <dialog id="challenge" class="sheet ch-sheet" aria-labelledby="ch-title"></dialog>
+  <dialog id="ch-clear" class="sheet ch-clear" aria-labelledby="ch-clear-title"></dialog>
   <dialog id="machine-sheet" class="sheet" aria-labelledby="machine-title">
     <div class="shelf-head"><h2 id="machine-title">台を選ぶ</h2><button class="chip pick-close" type="button">閉じる</button></div>
     <p class="pick-rotation"></p>
@@ -288,6 +300,7 @@
       <li data-kinds="hook bridge tako plush"><b><i class="dot dot-z"></i>オレンジ（↑）：押している間、奥へ</b><small>離すと下がる</small></li>
       <li data-kinds="hook"><b>リングをフックに掛ける</b><small>板を持ち上げると、景品が落ちる</small></li>
       <li data-kinds="bridge"><b>アームで箱をずらして落とす</b><small>箱の位置は次の回に残る</small></li>
+      <li data-kinds="hook bridge" data-mode="challenge"><b>取り出し口に届けばクリア</b><small>はじめてのクリアで賞金・手数がベストに残る</small></li>
       <li data-kinds="tako"><b>玉をすくって、赤い穴へ</b><small>赤い穴に止まれば当たり</small></li>
       <li data-kinds="plush"><b>1体つかんで、左手前の穴へ</b><small>重いところの近くをつかむ</small></li>
       <li data-kinds="rod"><b>棒を真ん中の穴に通す</b><small>オレンジを離すと棒が落ちる</small></li>
@@ -385,7 +398,7 @@
     </div>
     <ul class="howto-notes">
       <li data-kinds="hook bridge tako plush rod timer">景品が引っかかったら「店員さんを呼ぶ」（無料）</li>
-      <li data-kinds="hook bridge tako plush rod timer">外れ8回で1回サービス（ボタンの下の丸）</li>
+      <li data-kinds="hook bridge tako plush rod timer" data-mode="normal">外れ8回で1回サービス（ボタンの下の丸）</li>
     </ul>
     <p class="version" id="version"></p>
   </dialog>
