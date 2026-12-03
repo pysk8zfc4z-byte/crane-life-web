@@ -21,8 +21,8 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="クレーン生活">
-  <script type="module" crossorigin src="./assets/index-BlzUwPQ-.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B_z-QhKF.css">
+  <script type="module" crossorigin src="./assets/index-C9SQ-eUO.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CFdF9u53.css">
 </head>
 <body>
   <!-- ホーム（初期画面。src/ui/home.ts）：入口は クレーンゲーム・メダルゲーム・ビデオゲーム -->
@@ -30,7 +30,7 @@
     <div class="home-sky" aria-hidden="true"><i class="home-aurora"></i><i class="home-floor"></i><i class="home-spark s1"></i><i class="home-spark s2"></i><i class="home-spark s3"></i><i class="home-spark s4"></i><i class="home-spark s5"></i></div>
     <section class="home-panel home-main">
       <header class="home-top">
-        <button class="home-pill home-wallet" type="button" data-act="wallet" aria-label="所持金"><span class="home-yen">¥</span><b class="home-money">3,000</b></button>
+        <span class="home-pill home-wallet" aria-label="所持金"><span class="home-yen">¥</span><b class="home-money">3,000</b></span>
         <span class="home-pill home-medal" aria-label="メダル"><i class="home-coin" aria-hidden="true"></i><b class="home-medals">0</b></span>
         <button class="home-icon" type="button" data-act="settings" aria-label="設定"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Zm8.2 4.7-1.8-.3a6.6 6.6 0 0 1-.6 1.5l1 1.5-1.8 1.8-1.5-1a6.6 6.6 0 0 1-1.5.6l-.3 1.8h-2.6l-.3-1.8a6.6 6.6 0 0 1-1.5-.6l-1.5 1-1.8-1.8 1-1.5a6.6 6.6 0 0 1-.6-1.5l-1.8-.3v-2.6l1.8-.3c.1-.5.3-1 .6-1.5l-1-1.5 1.8-1.8 1.5 1c.5-.3 1-.5 1.5-.6l.3-1.8h2.6l.3 1.8c.5.1 1 .3 1.5.6l1.5-1 1.8 1.8-1 1.5c.3.5.5 1 .6 1.5l1.8.3v2.6Z"/></svg></button>
       </header>
@@ -66,7 +66,7 @@
       <header class="home-top">
         <button class="home-back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>ホーム</button>
         <span class="home-stats">
-          <button class="home-pill home-wallet" type="button" data-act="wallet" aria-label="所持金"><span class="home-yen">¥</span><b class="home-money">3,000</b></button>
+          <span class="home-pill home-wallet" aria-label="所持金"><span class="home-yen">¥</span><b class="home-money">3,000</b></span>
           <span class="home-pill home-medal" aria-label="メダル"><i class="home-coin" aria-hidden="true"></i><b class="home-medals">0</b></span>
         </span>
       </header>
@@ -78,11 +78,10 @@
 
   <div id="app">
     <header class="hud">
-      <button id="wallet-open" class="wallet" type="button" aria-haspopup="dialog" aria-label="所持金（押すと借金）">
-        <span class="wallet-main"><span class="yen">¥</span><strong id="money">3,000</strong></span>
-        <small id="debt" class="debt" hidden></small>
-      </button>
-      <div class="credits" role="group" aria-label="残りプレイ回数"><span>残</span><strong id="credits">0</strong><span id="credits-unit">回</span></div>
+      <div class="purse">
+      <output id="wallet" class="wallet" aria-label="所持金"><span class="yen">¥</span><strong id="money">3,000</strong></output>
+      <output id="medal-count" class="wallet medals" aria-label="メダル"><i class="medal-coin" aria-hidden="true"></i><strong id="medals">0</strong><span class="unit">枚</span></output>
+      </div>
       <nav>
         <button id="exchange-open" class="chip" type="button" aria-haspopup="dialog">交換所</button>
         <button id="shelf-open" class="chip" type="button">棚 <b id="shelf-count">0</b></button>
@@ -99,22 +98,17 @@
         </button>
       </div>
       <div id="toast" class="toast" role="status" aria-live="polite"></div>
-      <button id="allowance-wait" class="allowance-wait" type="button" hidden></button>
       <div id="views" class="views" role="group" aria-label="視点"></div>
       <p class="drag-hint" id="drag-hint">ドラッグで回す・ピンチで拡大・2回タップで視点を戻す</p>
       <button id="help-open" class="help" type="button" aria-label="遊び方">？</button>
       <button id="practice-open" class="practice" type="button" hidden>練習</button>
       <button id="demo" class="practice demo" type="button" hidden>お手本</button>
       <button id="timer-open" class="practice" type="button" hidden>目標 10.00秒</button>
-      <output id="medal-count" class="practice medal-count" hidden>メダル 0枚</output>
       <output id="medal-gain" class="medal-gain" aria-hidden="true"></output>
       <div id="screen-flash" class="screen-flash" aria-hidden="true"></div>
       <div id="screen-freeze" class="screen-freeze" aria-hidden="true"><i class="pf-flash"></i><i class="pf-line"></i><i class="pf-star"></i><i class="pf-spike"></i></div>
       <output id="medal-rain" class="medal-rain" aria-live="polite"></output>
-      <output id="prize-count" class="practice medal-count prize-count" hidden aria-live="polite">景品 0個</output>
       <div id="race-live" class="race-live" hidden aria-label="レースの順位"></div>
-      <button id="bet-open" class="practice bet" type="button" hidden aria-label="1発に賭けるメダルの数を替える">BET 1枚</button>
-      <button id="auto-open" class="practice auto" type="button" hidden aria-pressed="false" aria-label="メダルを自動で入れる（もう一度押すと止まる）">オート</button>
     </main>
 
     <section id="race-console" class="race-console" aria-label="もちねこレースの投票と結果" tabindex="0" hidden>
@@ -125,19 +119,23 @@
     <footer class="deck">
       <output id="slot-count" class="slot-count" aria-label="データカウンター"></output>
       <p id="slot-guide" class="slot-guide" aria-live="polite"></p>
-      <div class="coins">
-        <button id="coin-100" class="coin" type="button"><span>¥100</span><small>1回</small></button>
-        <button id="coin-500" class="coin coin-bulk" type="button"><span>¥500</span><small>6回</small></button>
-        <button id="staff" class="staff" type="button"><span>店員さんを呼ぶ</span><small id="service" class="service" hidden></small></button>
-      </div>
       <div id="race-speed" class="race-speed" role="group" aria-label="観戦速度" hidden></div>
-      <div class="buttons">
+      <div class="pad">
+        <output id="cost" class="pad-side cost" aria-label="1回で引かれる分"><small>1回</small><b id="cost-n">¥100</b></output>
+        <div class="buttons">
         <button id="btn-x" class="arcade arcade-x" type="button" aria-label="右へ（押している間だけ動く）" disabled>
           <span class="cap" aria-hidden="true"><svg class="arrow" viewBox="0 0 100 100"><path d="M16 39 H54 V20 L86 50 L54 80 V61 H16 Z"/></svg><b id="btn-x-word" class="word">スタート</b></span>
         </button>
         <button id="btn-z" class="arcade arcade-z" type="button" aria-label="奥へ（離すと下がる）" disabled>
           <span class="cap" aria-hidden="true"><svg class="arrow arrow-up" viewBox="0 0 100 100"><path d="M16 39 H54 V20 L86 50 L54 80 V61 H16 Z"/></svg><b id="btn-z-word" class="word">ストップ</b></span>
         </button>
+        </div>
+        <div class="pad-side pad-right">
+          <button id="staff" class="staff" type="button"><span>店員さん</span><small id="service" class="service" hidden></small></button>
+          <output id="prize-count" class="prize-count" hidden aria-live="polite"></output>
+          <button id="bet-open" class="deck-btn bet" type="button" hidden aria-label="1発に賭けるメダルの数を替える">BET 1枚</button>
+          <button id="auto-open" class="deck-btn auto" type="button" hidden aria-pressed="false" aria-label="メダルを自動で入れる（もう一度押すと止まる）">オート</button>
+        </div>
       </div>
     </footer>
   </div>
@@ -281,10 +279,11 @@
   <dialog id="help" class="sheet" aria-labelledby="help-title">
     <div class="shelf-head"><h2 id="help-title">遊び方</h2><button id="help-close" class="chip" type="button">閉じる</button></div>
     <!-- 遊び方は「入れる → 動かす → 取れる」の短い手順。細かい決まりは「くわしく」（2026-11-24 本人「初心者目線とプロ目線で…出来るだけ文章は少なくしたい」）。
-         店のきまり（今日のサービス・買取・お小遣い・借金）は、それぞれの画面（一言・棚・お金のシート・お金切れの画面）に出るので、ここには並べない -->
+         店のきまり（今日のサービス・買取）は、それぞれの画面（一言・棚）に出るので、ここには並べない。
+         1 行目はお金（2026-12-03 コインの投入をやめた：遊ぶたびに所持金・メダルから引き、無くなるとそのままマイナス） -->
     <ol class="howto">
-      <li data-kinds="hook bridge tako plush rod timer"><b>コインを入れる</b><small>¥100で1回・¥500で6回</small></li>
-      <li data-kinds="pusher tower croon plinko smartball slot race"><b>コインを入れる</b><small>¥100でメダル10枚分（メダルの台で共通）</small></li>
+      <li data-kinds="hook bridge tako plush rod timer"><b>1回 ¥100</b><small>遊ぶたびに所持金から引く（無くなるとマイナス）</small></li>
+      <li data-kinds="pusher tower croon plinko smartball slot race"><b>メダルで遊ぶ</b><small>遊ぶたびにメダルから引く（無くなるとマイナス）</small></li>
       <li data-kinds="hook bridge tako plush rod"><b><i class="dot dot-x"></i>緑（→）：押している間、右へ</b><small>離すと止まる</small></li>
       <li data-kinds="hook bridge tako plush"><b><i class="dot dot-z"></i>オレンジ（↑）：押している間、奥へ</b><small>離すと下がる</small></li>
       <li data-kinds="hook"><b>リングをフックに掛ける</b><small>板を持ち上げると、景品が落ちる</small></li>
@@ -307,7 +306,7 @@
       <li data-kinds="slot"><b>ランプが光ったらボーナス</b><small>7を3つでBIG・BARを3つでREG</small></li>
       <li data-kinds="hook bridge tako plush rod timer"><b>光った取り出し口をタップ</b><small>棚に飾るか、売る</small></li>
       <li data-kinds="race"><b>勝式を選んで、番号をえらんで「購入」</b><small>買い方はボートレースと同じ（単勝・複勝・2連単・2連複・ワイド・3連単・3連複）</small></li>
-      <li data-kinds="race"><b>緑で出走。2 周で決着</b><small>買わずに「見るだけ」もできる。レース中の緑で早送り</small></li>
+      <li data-kinds="race"><b>緑で出走。3 周で決着</b><small>買わずに「見るだけ」もできる。観戦速度は 1×・2×・3×</small></li>
       <li data-kinds="race"><b>当たれば 賭けた枚数 × オッズ</b><small>フライングの番号を含む券は返還（そのまま戻る）</small></li>
       <li data-kinds="pusher tower croon plinko smartball slot race"><b>メダルは「交換所」で景品に</b><small>台から景品は出ない</small></li>
     </ol>
@@ -353,14 +352,14 @@
         <li>フォーメーション：1着・2着・3着の欄に好きなだけ印。1匹ずつなら 1点、1つの欄だけ 1匹にすれば「流し」</li>
         <li>ボックス：選んだ匹の全部の組。3連単は 3匹で 6点・4匹で 24点、3連複は 4匹で 4点</li>
         <li>賭けるメダル＝点数 × 1点の枚数。結果の札に、勝式ごとの当たりの組とオッズが出る</li>
-        <li>走り方はボートレース。出走すると、ピットを出てスタートの位置に付く。内の 3 匹はスロー（線の近くから）、外の 3 匹はダッシュ（後ろから助走して、最高速で線を通る）</li>
-        <li>進入：ふつうは番号どおり（枠なり）。たまに外の番号が内のコースを取りに動く（前付け。内は助走が短くなる）・ピット離れで遅れて一番外へ回される。内のコースほど有利</li>
+        <li>走り方はボートレース。出走すると、ピットを出て 2 マークを回り込み、スタートの位置に付く（待機行動）。ふつう内の 3 艇はスロー（線の近くから）、外の 3 艇はダッシュ（後ろから助走して、最高速で線を通る）</li>
+        <li>進入：8 割は番号どおり（枠なり）。外の番号が内のコースを取りに動く（前付け。内は助走が短くなる）・隣の内へ割り込む・ピット離れで遅れて一番外へ回される、がどの艇にも起こる。「123/456」は内からの並びで、/ の左がスロー。内のコースほど有利</li>
         <li>風：追い風は 1 コースが 1 マークで流れて、差されやすい。向かい風はスローの助走が伸びず、ダッシュのコースに向く</li>
         <li>転倒：ターンで転ぶと失格（担架で運ばれる）。フライングと違って、返還はない。先頭が転んで勝った時の決まり手は「恵まれ」</li>
         <li>スタート：大時計の針が真上（0 秒）に来てから線を通る。早いとフライング（失格）で、その番号を含む券は返還</li>
         <li>ターン：内ほど近いが遅い・外ほど速いが遠い。1 番は先に回って「逃げ」、内を突くのが「差し」、外から前へ出て回るのが「まくり」</li>
         <li>回った後は外へ流れる。そこを差される。前の相手の真後ろは引き波で伸びない（横へ出て抜く）</li>
-        <li>結果の「決まり手」＝1 着の勝ち方（逃げ・差し・まくり・まくり差し・抜き＝1 マークの後で先頭が替わった）</li>
+        <li>結果の「決まり手」＝1 着の勝ち方（逃げ・差し・まくり・まくり差し・抜き＝1 周目の 2 マークより後で先頭が替わった）</li>
         <li>得意：逃げ＝スタートが速い・先行＝釣り合い・差し＝ターンがうまい・追込＝直線が伸びる</li>
         <li>調子は 絶好調・好調・ふつう・不調。毎レース変わる</li>
         <li>オッズは、同じ出走表を何千回も走らせた確率から決まる。結果は毎回ほんとうに走って決まる</li>
@@ -449,29 +448,6 @@
     </div>
     <div id="timer-quick" class="choices" role="group" aria-label="よく使う秒数"></div>
     <p class="shelf-note">この秒数ぴったり（0.01秒まで）で止めたら景品。1〜60秒</p>
-  </dialog>
-
-  <dialog id="broke" class="sheet" aria-labelledby="broke-title">
-    <h2 id="broke-title">お金が足りない</h2>
-    <p id="broke-text"></p>
-    <div class="sheet-actions">
-      <button id="broke-ok" class="primary" type="button">OK</button>
-      <button id="broke-borrow" class="secondary" type="button">¥3,000 借りる</button>
-    </div>
-  </dialog>
-
-  <dialog id="bank" class="sheet" aria-labelledby="bank-title">
-    <div class="shelf-head"><h2 id="bank-title">お金</h2><button id="bank-close" class="chip" type="button">閉じる</button></div>
-    <dl class="bank-sum">
-      <div><dt>所持金</dt><dd id="bank-money">¥0</dd></div>
-      <div class="bank-debt"><dt>借金</dt><dd id="bank-debt">¥0</dd></div>
-    </dl>
-    <div class="bank-actions">
-      <button id="bank-borrow" class="secondary" type="button"><b>借りる</b><small>¥3,000</small></button>
-      <button id="bank-repay" class="primary" type="button"><b id="bank-repay-word">返す</b><small id="bank-repay-yen">¥3,000</small></button>
-      <button id="bank-repay-all" class="chip" type="button" hidden>全部返す</button>
-    </div>
-    <p class="shelf-note" id="bank-note">利息なし</p>
   </dialog>
 
   <div class="rotate" aria-hidden="true"><p>スマホを縦にしてください</p></div>
