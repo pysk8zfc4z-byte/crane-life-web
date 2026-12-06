@@ -21,8 +21,8 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="クレーン生活">
-  <script type="module" crossorigin src="./assets/index-CQpJ6kIY.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B2sebFFl.css">
+  <script type="module" crossorigin src="./assets/index-CUvX2d-z.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C7v8AXPg.css">
 </head>
 <body>
   <!-- ホーム（初期画面。src/ui/home.ts）：入口は クレーンゲーム・メダルゲーム・ビデオゲーム -->
@@ -115,6 +115,7 @@
       <button id="demo" class="practice demo" type="button" hidden>お手本</button>
       <button id="timer-open" class="practice" type="button" hidden>目標 10.00秒</button>
       <output id="medal-gain" class="medal-gain" aria-hidden="true"></output>
+      <div id="bingo-card" class="bingo-card" aria-hidden="true"></div>
       <div id="screen-flash" class="screen-flash" aria-hidden="true"></div>
       <div id="screen-freeze" class="screen-freeze" aria-hidden="true"><i class="pf-flash"></i><i class="pf-line"></i><i class="pf-star"></i><i class="pf-spike"></i></div>
       <output id="medal-rain" class="medal-rain" aria-live="polite"></output>
@@ -305,7 +306,7 @@
       <li data-kinds="tako"><b>玉をすくって、赤い穴へ</b><small>赤い穴に止まれば当たり</small></li>
       <li data-kinds="plush"><b>1体つかんで、左手前の穴へ</b><small>重いところの近くをつかむ</small></li>
       <li data-kinds="rod"><b>棒を真ん中の穴に通す</b><small>オレンジを離すと棒が落ちる</small></li>
-      <li data-kinds="timer"><b>緑で計り始め、もう一度で止める</b><small>目標ぴったりで当たり（目標は札で変える）</small></li>
+      <li data-kinds="timer"><b>緑で計り始め、もう一度で止める</b><small>目標ぴったりで当たり（札で目標を変える。長いほどボーナス）</small></li>
       <li data-kinds="pusher"><b>緑でメダルを落とす</b><small>押しっぱなしで連射・「オート」で自動</small></li>
       <li data-kinds="pusher"><b>色玉が落ちるとリール</b><small>3つ揃えばメダル</small></li>
       <li data-kinds="croon"><b>緑でメダル1枚、玉を1個</b><small>赤い穴を3段抜けるとメダル32枚</small></li>
@@ -387,7 +388,7 @@
         <li>レア役で状態が上がる：通常 → 白雷高確 → 白雷超高確。上の状態ほど、レア役でボーナスが当たる（取りこぼしても抽選は受けている）</li>
         <li>ボーナスの後は AT「雷槌乱舞」のチャンス（BIG 55%・REG 35%）。AT の間はベルを教えてくれて、メダルが増える</li>
         <li>AT はセットが続くたびに雷紋が 1 つ。3 つで「超・雷槌乱舞」（もっと続く）。AT の間の「連撃」は、当たるほどもらえるメダルが上がる</li>
-        <li>通常の間はメダルが減り、ボーナスと AT で増える。500回 当たらなければ BIG（天井）</li>
+        <li>通常の間はメダルが減り、ボーナスと AT で増える。<span id="slot-ceil">300</span>回 当たらなければ BIG（天井）</li>
         <li>左のリールは BAR を上〜真ん中に狙うと、チェリーにもスイカにも届く</li>
         <li>レバーの時、上の表示に絵が出たらその役のチャンス。稲妻は強い役かボーナス</li>
         <li>絵と違う止まり方はボーナス（ベル・リプレイの絵でそろわなければ確定）。外れの回に絵は出ない</li>
@@ -457,6 +458,7 @@
   <dialog id="timer" class="sheet" aria-labelledby="timer-title">
     <div class="shelf-head"><h2 id="timer-title">目標の秒数</h2><button id="timer-close" class="chip" type="button">閉じる</button></div>
     <p class="timer-show"><output id="timer-value" class="timer-value">10.00</output><span class="timer-unit">秒</span></p>
+    <p id="timer-bonus" class="timer-bonus"></p>
     <div class="timer-set">
       <button id="timer-down" class="chip" type="button" aria-label="1秒へらす">−1</button>
       <button id="timer-down-fine" class="chip" type="button" aria-label="0.1秒へらす">−0.1</button>
@@ -464,7 +466,7 @@
       <button id="timer-up" class="chip" type="button" aria-label="1秒ふやす">＋1</button>
     </div>
     <div id="timer-quick" class="choices" role="group" aria-label="よく使う秒数"></div>
-    <p class="shelf-note">この秒数ぴったり（0.01秒まで）で止めたら景品。1〜60秒</p>
+    <p class="shelf-note">この秒数ぴったり（0.01秒まで）で止めたら景品。目標が長いほどボーナスが多い。1〜60秒</p>
   </dialog>
 
   <div class="rotate" aria-hidden="true"><p>スマホを縦にしてください</p></div>
