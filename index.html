@@ -21,8 +21,8 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="クレーン生活">
-  <script type="module" crossorigin src="./assets/index-DTcjmyk0.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CaLNaDsX.css">
+  <script type="module" crossorigin src="./assets/index-BxUlxiwG.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BJMXgI7R.css">
 </head>
 <body>
   <!-- ホーム（初期画面。src/ui/home.ts）：入口は クレーンゲーム・メダルゲーム・ビデオゲーム -->
@@ -320,9 +320,10 @@
       <li data-kinds="slot"><b>オレンジで左から1つずつ止める</b><small>5本のラインのどれかにそろえばメダル</small></li>
       <li data-kinds="slot"><b>ランプが光ったらボーナス</b><small>7を3つでBIG・BARを3つでREG</small></li>
       <li data-kinds="hook bridge tako plush rod timer"><b>光った取り出し口をタップ</b><small>棚に飾るか、売る</small></li>
-      <li data-kinds="race"><b>勝式を選んで、番号をえらんで「購入」</b><small>買い方はボートレースと同じ（単勝・複勝・2連単・2連複・拡連複・3連単・3連複）</small></li>
-      <li data-kinds="race"><b>緑で出走。3 周で決着</b><small>買わずに「見るだけ」もできる。観戦速度は 1×・2×・3×</small></li>
-      <li data-kinds="race"><b>当たれば 賭けた枚数 × オッズ</b><small>フライングの番号を含む券は返還（そのまま戻る）</small></li>
+      <li data-kinds="race"><b>「出走表」「直前情報」を見て予想</b><small>直前情報は展示航走（進入・ST・展示タイム）と、天候・風・波</small></li>
+      <li data-kinds="race"><b>「投票」でオッズ表から選んで「購入」</b><small>買い方はボートレースと同じ（単勝・複勝・2連単・2連複・拡連複・3連単・3連複）。締切になると出走</small></li>
+      <li data-kinds="race"><b>緑で出走。3 周で決着</b><small>買わずに「見るだけ」もできる。観戦速度は 1×・2×・3×。結果の後にリプレイ（スリット・1周1マーク）</small></li>
+      <li data-kinds="race"><b>当たれば 賭けた枚数 × オッズ</b><small>フライングの番号を含む券は返還（そのまま戻る）。「成績」に的中率・回収率・選手別・モーター別</small></li>
       <li data-kinds="pusher tower croon plinko smartball slot race"><b>メダルは「交換所」で景品に</b><small>台から景品は出ない</small></li>
     </ol>
     <div class="howto-more">
@@ -369,8 +370,12 @@
         <li>賭けるメダル＝点数 × 1点の枚数。結果の札に、勝式ごとの当たりの組とオッズが出る</li>
         <li>走り方はボートレース。出走すると、ピットを出て 2 マークをくるっと 1 周し、そこでコースを取り合って、スタートの位置に付く（待機行動）。ふつう内の 3 艇はスロー（線の近くから）、外の 3 艇はダッシュ（後ろから助走して、最高速で線を通る）</li>
         <li>進入：8 割は番号どおり（枠なり）。外の番号が内のコースを取りに動く（前付け。内は助走が短くなる）・隣の内へ割り込む・ピット離れで遅れて一番外へ回される、がどの艇にも起こる。「123/456」は内からの並びで、/ の左がスロー。内のコースほど有利</li>
-        <li>風：追い風は 1 コースが 1 マークで流れて、差されやすい。向かい風はスローの助走が伸びず、ダッシュのコースに向く</li>
+        <li>風：追い風は 1 コースが 1 マークで流れて、差されやすい。向かい風はスローの助走が伸びず、ダッシュのコースに向く。横風は ST がばらつく</li>
+        <li>水面：波が高い・うねり・雨の日は、ターンで流れやすく転びやすい＝1 コースが少し勝ちにくい。1 日 12 レースで、1〜4R はデイ・5〜8R は夕方・9〜12R はナイター。天気と潮は 1 日（1 節）で決まる</li>
         <li>転倒：ターンで転ぶと失格。その場に浮いたままで、次の周は全員がよけて通る。フライングと違って、返還はない。先頭が転んで勝った時の決まり手は「恵まれ」</li>
+        <li>ほかの失格（返還なし）：落水（選手が落ちる）・エンスト（止まる）・妨害失格（転ばせた艇。走り続けても着順に入らない）</li>
+        <li>出遅れ L：スタートが 1 秒以上遅れると失格。フライングと同じで、その番号を含む券は返還</li>
+        <li>同着：2 艇が同じ着。払戻は 2 つの着順のどちらで当たっても出て、片方だけで当たる組はオッズが半分</li>
         <li>スタート：大時計の針が真上（0 秒）に来てから線を通る。早いとフライング（失格）で、その番号を含む券は返還</li>
         <li>ターン：内ほど近いが遅い・外ほど速いが遠い。1 番は先に回って「逃げ」、内を突くのが「差し」、外から前へ出て回るのが「まくり」</li>
         <li>回った後は外へ流れる。そこを差される。前の相手の真後ろは引き波で伸びない（横へ出て抜く）</li>
