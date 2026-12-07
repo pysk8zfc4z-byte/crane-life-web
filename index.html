@@ -21,8 +21,8 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="クレーン生活">
-  <script type="module" crossorigin src="./assets/index-CtqCFkA9.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CYQAhpv6.css">
+  <script type="module" crossorigin src="./assets/index-BPkEhak9.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CdrzhBBJ.css">
 </head>
 <body>
   <!-- ホーム（初期画面。src/ui/home.ts）：入口は クレーンゲーム・メダルゲーム・ビデオゲーム -->
@@ -130,7 +130,10 @@
     <footer class="deck">
       <output id="slot-count" class="slot-count" aria-label="データカウンター"></output>
       <p id="slot-guide" class="slot-guide" aria-live="polite"></p>
-      <div id="race-speed" class="race-speed" role="group" aria-label="観戦速度" hidden></div>
+      <div id="race-watch" class="race-watch" hidden>
+        <div id="race-speed" class="race-speed" role="group" aria-label="観戦速度"></div>
+        <div id="race-view" class="race-speed" role="group" aria-label="視点"></div>
+      </div>
       <div class="pad">
         <output id="cost" class="pad-side cost" aria-label="1回で引かれる分"><small>1回</small><b id="cost-n">¥100</b></output>
         <div class="buttons">
@@ -322,7 +325,7 @@
       <li data-kinds="hook bridge tako plush rod timer"><b>光った取り出し口をタップ</b><small>棚に飾るか、売る</small></li>
       <li data-kinds="race"><b>「出走表」「直前情報」を見て予想</b><small>直前情報は展示航走（進入・ST・展示タイム）と、天候・風・波</small></li>
       <li data-kinds="race"><b>「投票」でオッズ表から選んで「購入」</b><small>買い方はボートレースと同じ（単勝・複勝・2連単・2連複・拡連複・3連単・3連複）。締切になると出走</small></li>
-      <li data-kinds="race"><b>緑で出走。3 周で決着</b><small>買わずに「見るだけ」もできる。観戦速度は 1×・2×・3×。結果の後にリプレイ（スリット・1周1マーク）</small></li>
+      <li data-kinds="race"><b>緑で出走。3 周で決着</b><small>買わずに「見るだけ」もできる。観戦速度は 1×・2×・3×。視点は 自動・中継・選手（選手は押すたびに次の艇）。結果の後にリプレイ（スリット・1周1マーク）</small></li>
       <li data-kinds="race"><b>当たれば 賭けた枚数 × オッズ</b><small>フライングの番号を含む券は返還（そのまま戻る）。「成績」に的中率・回収率・選手別・モーター別</small></li>
       <li data-kinds="pusher tower croon plinko smartball slot race"><b>メダルは「交換所」で景品に</b><small>台から景品は出ない</small></li>
     </ol>
