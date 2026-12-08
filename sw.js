@@ -1,29 +1,56 @@
 // オフラインで遊ぶためのサービスワーカー（2026-11-20 本人「wifiでゲームを落として、オフラインでも遊べるようにはできる？」→「作る」）。
-// これはひな形。`npm run build` の最後に vite.config.ts の offline が、dist/ の中身の一覧と版（中身のハッシュ）を下の2か所に入れて dist/sw.js に書き出す。
-// ・はじめて開いた時に、ゲームの全部（約 7.5MB）をこの端末に保存する。そのあとは電波が無くても、保存した物から開く
-// ・公開し直したら：ネットにつないで開いた時に新しい版を裏で保存し、アプリを開き直した時から新しい版になる（遊んでいる途中で中身が入れ替わらないように）
+// `npm run build` の最後に vite.config.ts の offline が、このファイルをそのまま dist/sw.js に写し、中身の一覧と版を dist/version.json に書く。
+// ・はじめて開いた時に、ゲームの全部をこの端末に保存する。そのあとは電波が無くても、保存した物から開く
+// ・公開し直しても、ここは勝手に落とさない・入れ替えない（2026-12-08）。画面が version.json を見比べて「更新しますか？ 約 n MB」と聞き、
+//   「更新する」で変わったファイルだけ落として、META の current を書き換える（src/ui/updatePrompt.ts）。ここは current の版の保存から出すだけ
 // ・保存データ（お金・景品など）は localStorage にあり、ここでは触らない
-const VERSION = '3741183ce124';
-const FILES = ["assets/appliances-DUDPU7Yb.webp","assets/arm-head-DPvWG-m0.glb","assets/board-DqcKDQg0.webp","assets/bridge-CJVhkLGM.webp","assets/bridge-hardware-D0awcwUm.glb","assets/clocks-CrmW0kmJ.webp","assets/croon-DP3EhnAj.webp","assets/drop-CRHAx95e.js","assets/drop-Ct6hWE6H.css","assets/drop-IsYaFBVS.webp","assets/flight-C9h29prm.webp","assets/flight-CdCkffxy.css","assets/flight-DZB2imV3.js","assets/gen-jean-CdbShlT-.webp","assets/gen-leo-Csl5nv0b.webp","assets/gen-luca-S2EjbQ3V.webp","assets/gomoku-Cg_3cvWi.css","assets/gomoku-CnzNiIu4.js","assets/gomoku-zvhhpXJW.svg","assets/gomokuWorker-BlmT93hC.js","assets/hakurai-waist-panel--9PCVP5e.webp","assets/hockey-6lErgBff.js","assets/hockey-DzCuNRxW.css","assets/index-BGKefutd.js","assets/index-CDdU7PAT.css","assets/jump-D1H3z6zX.js","assets/jump-DcBB2Svh.webp","assets/jump-afBn_IKO.css","assets/komadai-BmCFXDtd.webp","assets/kou-gen-CfffIAgs.webp","assets/kou-kin-Dkyv75VX.webp","assets/kou-taiga-CzaOHZuj.webp","assets/kou-tetsu-zQCTqeML.webp","assets/lightsout-DMIkWqYA.js","assets/lightsout-ixDmsFlX.svg","assets/lightsout-zszkaJUA.css","assets/luxury-DXtvWj0b.webp","assets/mahjong-9p_Nh3VV.css","assets/mahjong-BEbnqcNy.js","assets/mahjong-MzDSC9eT.webp","assets/mascots-jK7mVfpP.webp","assets/mask-4sCQXVaZ.webp","assets/merge-BlHy5tlq.js","assets/merge-DhgDdh3Y.css","assets/merge-Dk1l7pAq.webp","assets/mochiArt-fXTFemua.js","assets/pieces-C1N2mpiX.webp","assets/plinko-Csr5ZUud.webp","assets/plush2-BkAaqTiz.webp","assets/plush3-DJumm7x3.webp","assets/puku-B2q5QFfz.webp","assets/puku-Cq4O_9o2.js","assets/puku-kZoTsCPw.css","assets/pusher-B4pnZNqO.webp","assets/pusher-hall-CiYl76hX.webp","assets/pusher-set-DHWSsV-1.glb","assets/race-CbQGS6Xx.webp","assets/race-fleet-BIO3QLh8.glb","assets/race-foam-HHCOzTiQ.webp","assets/race-rider-D7wI4Mky.glb","assets/race-sky-Ca9iNuru.webp","assets/race-sky-day-J7JbvvC9.webp","assets/race-sky-night-CYFLSmgf.webp","assets/race-sky-rain-D9kCCEw1.webp","assets/race-spray-BomeicTh.webp","assets/race-venue-D4ckmfyG.glb","assets/race-water-Bn1gg_Cx.webp","assets/reversi-D9hbpVTM.js","assets/reversi-mPrSxWvJ.css","assets/reversiWorker-B5_80FCl.js","assets/rod-DsH2xmuH.webp","assets/sen-gou-CRJwmLrm.webp","assets/sen-jin-Cr2nAO0H.webp","assets/sen-kai-BwZGKskd.webp","assets/shogi-0BwgUnOT.webp","assets/shogi-De8pD_gz.css","assets/shogi-T475eTMr.js","assets/shogiWorker-CuYBNrjm.js","assets/shooter-C8ccMbbC.js","assets/shooter-COYtDGwu.css","assets/shooter-CuMmOSxq.webp","assets/slant-CRd0Xxx0.webp","assets/slot-DcsodP8e.webp","assets/smartball-CM2_rvkp.webp","assets/snack-photos-D3zRmfYX.webp","assets/standard-DyXzjG1B.webp","assets/sudoku-BDuhi5Yn.js","assets/sudoku-BhrB5idv.js","assets/sudoku-ChZCgrcu.css","assets/sudoku-Dq6cbLmD.svg","assets/sudokuWorker-CM9CcclB.js","assets/tabby-C3vefzqX.webp","assets/takoyaki-DnqX_Zxd.webp","assets/timer-DqR5NrTd.webp","assets/title-Dac7qESZ.webp","assets/tower-BFL-BXtb.webp","assets/triple-Cxl_wXIR.webp","assets/worker-D_CxYKvp.js","icon-180.png","icon-192.png","icon-512.png","icon-maskable-512.png","icon.svg","index.html","manifest.webmanifest","og.jpg","sfx/sa3-amb.m4a","sfx/sa3-bgm.m4a","sfx/sa3-core.m4a","sfx/sa3-games-a.m4a","sfx/sa3-games-b.m4a","sfx/sa3-games-c.m4a","sfx/sa3-medal.m4a","sfx/sa3-race.m4a","sfx/sa3-slot.m4a","sfx/sa3-theme.m4a","sfx/sfx.wav"];
-const CACHE = `crane-life-${VERSION}`;
+const META = 'cranelife-meta', PREFIX = 'crane-life-';
+
+const getMeta = async name => (await (await caches.open(META)).match(name))?.json();
 
 self.addEventListener('install', event => {
-  // 古い版の HTTP の保存を使わず、公開先から取り直す
-  event.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))));
+  event.waitUntil((async () => {
+    // もう版を覚えている（このファイルだけが変わった）：何も落とさず替わる
+    if (await getMeta('current')) return self.skipWaiting();
+    // はじめて、または 2026-12-08 より前の版から：全部保存する。前の版の画面は「更新しますか？」を出せないので、ここで新しい版にする（閉じて開き直した時から）
+    const res = await fetch(`version.json?dl=${Date.now()}`, {cache: 'no-store'});
+    if (!res.ok) throw new Error('version.json');
+    const next = await res.json(), cache = await caches.open(PREFIX + next.version);
+    const olds = await Promise.all((await caches.keys()).filter(k => k.startsWith(PREFIX) && k !== PREFIX + next.version).map(k => caches.open(k)));
+    const need = [];
+    for (const f of Object.keys(next.files)) {
+      // assets/ は名前に中身のハッシュが付く＝前の版と同じ名前なら同じ中身
+      let hit;
+      if (f.startsWith('assets/')) for (const o of olds) if ((hit = await o.match(f, {ignoreVary: true}))) break;
+      if (hit) await cache.put(f, hit);
+      else need.push(new Request(f, {cache: 'reload'}));   // 古い版の HTTP の保存を使わず、公開先から取り直す
+    }
+    await cache.addAll(need);
+    await (await caches.open(META)).put('next', new Response(JSON.stringify(next)));
+  })());
 });
 
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
-    for (const key of await caches.keys()) if (key.startsWith('crane-life-') && key !== CACHE) await caches.delete(key);
+    const next = await getMeta('next');
+    if (next) {
+      const meta = await caches.open(META);
+      await meta.put('current', new Response(JSON.stringify(next)));
+      await meta.delete('next');
+      for (const key of await caches.keys()) if (key.startsWith(PREFIX) && key !== PREFIX + next.version) await caches.delete(key);
+    }
     await self.clients.claim();
   })());
 });
 
 self.addEventListener('fetch', event => {
-  const req = event.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  const req = event.request, url = new URL(req.url);
+  // ?dl= は更新のための取り直し（updatePrompt.ts）：保存した物を返さず、そのままネットへ
+  if (req.method !== 'GET' || url.origin !== location.origin || url.searchParams.has('dl')) return;
   event.respondWith((async () => {
-    const cache = await caches.open(CACHE);
+    const now = await getMeta('current');
+    if (!now) return fetch(req);
+    const cache = await caches.open(PREFIX + now.version);
     // ページを開く時は、いつも保存した index.html（URL に ?v=2 などが付いていても）
     if (req.mode === 'navigate') return (await cache.match('index.html', {ignoreVary: true})) ?? fetch(req);
     // ignoreVary：保存した時（Origin なし）と読む時（モジュールの読み込みは Origin あり）で、Vary の付いた返事が別物とみなされて出せなかった

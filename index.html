@@ -21,8 +21,8 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="クレーン生活">
-  <script type="module" crossorigin src="./assets/index-BGKefutd.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CDdU7PAT.css">
+  <script type="module" crossorigin src="./assets/index-B_Uy_tSD.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CMFFptS5.css">
 </head>
 <body>
   <!-- ホーム（初期画面。src/ui/home.ts）：入口は クレーンゲーム・メダルゲーム・ビデオゲーム -->
@@ -221,6 +221,10 @@
     <label id="feel-buzz-row" class="check"><input id="feel-buzz" type="checkbox" checked> 振動<small>ボタン・当たり（Android）</small></label>
     <h3 class="set-head">見た目</h3>
     <label class="check"><input id="arm-cover" type="checkbox" checked> アームのカバーを透明にする<small>2本アームの頭。中の歯車が見える</small></label>
+    <section id="update-sec" class="install-sec" aria-labelledby="update-sec-title" hidden>
+      <h3 id="update-sec-title" class="set-head">新しい版がある</h3>
+      <button id="update-open" class="chip" type="button">更新する</button>
+    </section>
     <section class="install-sec" aria-labelledby="install-title">
       <h3 id="install-title" class="set-head">アプリにする</h3>
       <p id="install-note" class="pm-note"></p>
@@ -272,6 +276,14 @@
       <label class="check"><input id="md-saki" type="checkbox"> 先バレ</label>
     </div>
     <div class="pm-actions"><button id="md-run" class="primary" type="button">この演出を出す</button></div>
+  </dialog>
+
+  <dialog id="update" class="sheet update-sheet" aria-labelledby="update-title">
+    <h2 id="update-title">新しい版があります<br>更新しますか？</h2>
+    <p id="update-size" class="update-size"></p>
+    <p>お金・メダル・景品はそのまま</p>
+    <p id="update-note" class="update-note" hidden>いまの台や遊びかけのゲームは、はじめからになります。</p>
+    <div class="sheet-actions"><button id="update-later" class="chip" type="button">あとで</button><button id="update-go" class="primary" type="button">更新する</button></div>
   </dialog>
 
   <dialog id="limit" class="sheet limit-sheet" aria-labelledby="limit-title">
