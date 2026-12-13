@@ -21,8 +21,8 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="クレーン生活">
-  <script type="module" crossorigin src="./assets/index-BfqovYyk.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BRTfPP-Z.css">
+  <script type="module" crossorigin src="./assets/index-DLWW6Uoh.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dmab3S7z.css">
 </head>
 <body>
   <!-- ホーム（初期画面。src/ui/home.ts）：入口は クレーンゲーム・メダルゲーム・ビデオゲーム -->
@@ -131,9 +131,18 @@
       <output id="slot-count" class="slot-count" aria-label="データカウンター"></output>
       <p id="slot-guide" class="slot-guide" aria-live="polite"></p>
       <div id="race-watch" class="race-watch" hidden>
-        <div id="race-speed" class="race-speed" role="group" aria-label="観戦速度"></div>
-        <div id="race-view" class="race-speed" role="group" aria-label="視点"></div>
-        <div id="race-boats" class="race-boats" role="group" aria-label="単勝オッズ（押すと、その選手の目線）"></div>
+        <div class="rw-group">
+          <span class="rw-label" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17a9 9 0 1 1 16 0H4Z M12 14l4-6 M12 14h.1"/></svg>観戦速度</span>
+          <div id="race-speed" class="race-speed" role="group" aria-label="観戦速度"></div>
+        </div>
+        <div class="rw-group">
+          <span class="rw-label" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 6h13v12H2z M15 10l7-4v12l-7-4"/></svg>カメラ</span>
+          <div id="race-view" class="race-speed" role="group" aria-label="視点"></div>
+        </div>
+        <div class="rw-group">
+          <span class="rw-label" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20V10h6v10z M9 20V4h6v16z M15 20v-7h6v7z"/></svg>単勝オッズ<small>艇番を押すと選手視点</small></span>
+          <div id="race-boats" class="race-boats" role="group" aria-label="単勝オッズ（押すと、その選手の目線）"></div>
+        </div>
       </div>
       <div class="pad">
         <output id="cost" class="pad-side cost" aria-label="1回で引かれる分"><small>1回</small><b id="cost-n">¥100</b></output>
@@ -141,6 +150,7 @@
         <button id="btn-x" class="arcade arcade-x" type="button" aria-label="右へ（押している間だけ動く）" disabled>
           <span class="cap" aria-hidden="true"><svg class="arrow" viewBox="0 0 100 100"><path d="M16 39 H54 V20 L86 50 L54 80 V61 H16 Z"/></svg><b id="btn-x-word" class="word">スタート</b></span>
         </button>
+        <button type="button" id="race-switch" hidden>投票へ</button>
         <button id="btn-z" class="arcade arcade-z" type="button" aria-label="奥へ（離すと下がる）" disabled>
           <span class="cap" aria-hidden="true"><svg class="arrow arrow-up" viewBox="0 0 100 100"><path d="M16 39 H54 V20 L86 50 L54 80 V61 H16 Z"/></svg><b id="btn-z-word" class="word">ストップ</b></span>
         </button>
@@ -215,6 +225,15 @@
       <label for="lv-amb">店内<small>響き・物音</small></label><input id="lv-amb" data-bus="amb" type="range" min="0" max="100">
       <label for="lv-bgm">BGM<small>遠くの台の曲</small></label><input id="lv-bgm" data-bus="bgm" type="range" min="0" max="100">
     </div>
+    <details class="race-levels">
+      <summary>ボートレースの音量</summary>
+      <div class="levels">
+        <label for="lv-engine">エンジン<small>船外機・加速</small></label><input id="lv-engine" data-race="engine" type="range" min="0" max="100">
+        <label for="lv-water">水音<small>引き波・しぶき・風雨</small></label><input id="lv-water" data-race="water" type="range" min="0" max="100">
+        <label for="lv-crowd">観客<small>ざわめき・歓声</small></label><input id="lv-crowd" data-race="crowd" type="range" min="0" max="100">
+      </div>
+      <small>エンジンと水音は「手ごたえ」、観客は「店内」の音量も反映します。</small>
+    </details>
     <button id="sound-default" class="chip" type="button">初期値に戻す</button>
     <h3 class="set-head">手ざわり</h3>
     <label class="check"><input id="feel-shake" type="checkbox" checked> 画面をゆらす<small>景品が落ちた時・大当たりの時</small></label>
@@ -337,8 +356,10 @@
       <li data-kinds="slot"><b>ランプが光ったらボーナス</b><small>7を3つでBIG・BARを3つでREG</small></li>
       <li data-kinds="hook bridge tako plush rod timer"><b>光った取り出し口をタップ</b><small>棚に飾るか、売る</small></li>
       <li data-kinds="race"><b>「出走表」「直前情報」を見て予想</b><small>直前情報は展示航走（進入・ST・展示タイム）と、天候・風・波。迷ったら「予想屋」（100枚。当たるとは限らない）</small></li>
-      <li data-kinds="race"><b>「投票」でオッズ表から選んで「購入」</b><small>買い方はボートレースと同じ（単勝・複勝・2連単・2連複・拡連複・3連単・3連複）。締切になると出走</small></li>
-      <li data-kinds="race"><b>緑で出走。3 周で決着</b><small>買わずに「見るだけ」もできる。観戦速度は 1×・2×・3×。視点は 自動・中継・選手（下の番号を押すと、その艇の選手の目線）。結果の後にリプレイ（スリット・1周1マーク）</small></li>
+      <li data-kinds="race"><b>「投票」でオッズ表から選んで「購入」</b><small>買い方はボートレースと同じ（単勝・複勝・2連単・2連複・拡連複・3連単・3連複）。購入済みの買い目があれば、締切で自動出走</small></li>
+      <li data-kinds="race"><b>緑で出走。3周で決着</b><small>「観戦のみ」なら購入は不要。速度は1〜3倍。自動・中継・全景のほか、後ろから追う「追走」と、目線で見る「選手」があります。艇番で対象を切り替え、目のマークで順位や実況を隠せます。</small></li>
+      <li data-kinds="race"><b>1周目の1マークに注目</b><small>差しを狙う艇が、まれにVモンキーかスコーピオンターンを繰り出します。技が決まっても、先頭を守れるかはその後の攻防次第です。</small></li>
+      <li data-kinds="race"><b>「リプレイ」で勝負どころを見る</b><small>スリット・1マーク・先頭交代・ゴールから記録のある場面を選べます。バーを動かすと一時停止。「結果へ」で着順と払戻に戻れます。</small></li>
       <li data-kinds="race"><b>当たれば 賭けた枚数 × オッズ</b><small>フライングの番号を含む券は返還（そのまま戻る）。「成績」に的中率・回収率・選手別・モーター別</small></li>
       <li data-kinds="pusher tower croon plinko smartball slot race"><b>メダルは「交換所」で景品に</b><small>台から景品は出ない</small></li>
     </ol>
