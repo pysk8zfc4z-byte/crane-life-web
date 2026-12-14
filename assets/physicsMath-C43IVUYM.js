@@ -1,0 +1,1 @@
+function e(e,t){let n=Math.abs(e),r=Math.abs(t),i=Math.max(n,r);if(i===0)return 0;let a=Math.min(n,r)/i;return i*Math.sqrt(1+a*a)}function t(e,t,n){let r=Math.max(Math.abs(e),Math.abs(t),Math.abs(n));if(!Number.isFinite(r)||r===0)return r;let i=e/r,a=t/r,o=n/r,s=i*i,c=a*a,l=s+c,u=l-s-c;return r*Math.sqrt(l+(o*o-u))}export{t as n,e as t};

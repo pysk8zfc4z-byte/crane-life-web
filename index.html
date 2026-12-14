@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#110c24">
   <title>クレーン生活</title>
   <!-- リンクを送った時の見出しと絵（LINE・X など。絵は公開先の絶対の URL が要る） -->
-  <meta name="description" content="物理で動くクレーンゲーム。フック・橋渡し・ぬいぐるみ・メダル落とし・スマートボール・スロットなど15台。景品を取って、飾って、売って、また遊ぶ。">
+  <meta name="description" content="物理で動くクレーンゲーム。フック・橋渡し・ぬいぐるみ・メダル落とし・スロット・ボートレースなど。景品を取って、飾って、売って、また遊ぶ。">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="クレーン生活">
   <meta property="og:title" content="クレーン生活 — 物理で動くクレーンゲーム">
-  <meta property="og:description" content="フック・橋渡し・ぬいぐるみ・メダル落とし・スマートボール・スロットなど15台。景品を取って、飾って、売って、また遊ぶ。">
+  <meta property="og:description" content="フック・橋渡し・ぬいぐるみ・メダル落とし・スロット・ボートレースなど。景品を取って、飾って、売って、また遊ぶ。">
   <meta property="og:url" content="https://pysk8zfc4z-byte.github.io/crane-life-web/">
   <meta property="og:image" content="https://pysk8zfc4z-byte.github.io/crane-life-web/og.jpg">
   <meta property="og:image:width" content="1200">
@@ -21,8 +21,8 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="クレーン生活">
-  <script type="module" crossorigin src="./assets/index-C3vPr1nG.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-nMlWaHEM.css">
+  <script type="module" crossorigin src="./assets/index-BwAfe-RO.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CT22Chj8.css">
 </head>
 <body>
   <!-- ホーム（初期画面。src/ui/home.ts）：入口は クレーンゲーム・メダルゲーム・ビデオゲーム -->
@@ -62,6 +62,11 @@
           <span class="door-text"><small>VIDEO GAME</small><b>ビデオゲーム</b><span>リバーシ・将棋など12本</span></span>
           <span class="door-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
         </button>
+        <div class="home-empty" hidden>
+          <b>いま遊べるゲームはありません</b>
+          <p>保護者の方は「保護者モード」で<br>表示するゲームを選んでください。</p>
+          <button type="button" data-act="settings">設定を開く</button>
+        </div>
       </nav>
       <footer class="home-foot">
         <button type="button" data-act="shelf">棚 <b class="home-shelf">0</b></button>
@@ -125,7 +130,6 @@
       <button id="demo" class="practice demo" type="button" hidden>お手本</button>
       <button id="timer-open" class="practice" type="button" hidden>目標 10.00秒</button>
       <output id="medal-gain" class="medal-gain" aria-hidden="true"></output>
-      <div id="bingo-card" class="bingo-card" aria-hidden="true"></div>
       <div id="screen-flash" class="screen-flash" aria-hidden="true"></div>
       <div id="screen-freeze" class="screen-freeze" aria-hidden="true"><i class="pf-flash"></i><i class="pf-line"></i><i class="pf-star"></i><i class="pf-spike"></i></div>
       <output id="medal-rain" class="medal-rain" aria-live="polite"></output>
@@ -344,7 +348,7 @@
          1 行目はお金（2026-12-03 コインの投入をやめた：遊ぶたびに所持金・メダルから引き、無くなるとそのままマイナス） -->
     <ol class="howto">
       <li data-kinds="hook bridge tako plush rod timer"><b>1回 ¥100</b><small>遊ぶたびに所持金から引く（無くなるとマイナス）</small></li>
-      <li data-kinds="pusher tower croon plinko smartball slot race"><b>メダルで遊ぶ</b><small>遊ぶたびにメダルから引く（無くなるとマイナス）</small></li>
+      <li data-kinds="pusher tower croon slot race"><b>メダルで遊ぶ</b><small>遊ぶたびにメダルから引く（無くなるとマイナス）</small></li>
       <li data-kinds="hook bridge tako plush rod"><b><i class="dot dot-x"></i>緑（→）：押している間、右へ</b><small>離すと止まる</small></li>
       <li data-kinds="hook bridge tako plush"><b><i class="dot dot-z"></i>オレンジ（↑）：押している間、奥へ</b><small>離すと下がる</small></li>
       <li data-kinds="hook"><b>リングをフックに掛ける</b><small>板を持ち上げると、景品が落ちる</small></li>
@@ -359,10 +363,6 @@
       <li data-kinds="croon"><b>緑でメダル1枚、玉を1個</b><small>赤い穴を3段抜けるとメダル32枚</small></li>
       <li data-kinds="tower"><b>BET を選んで、緑で玉を1発</b><small>UP で上の段へ・×数字でメダル</small></li>
       <li data-kinds="tower"><b>チャンスで天井の段へ</b><small>大当たりの枚数は右上の札（BET が多いほど多い）</small></li>
-      <li data-kinds="plinko"><b>緑で玉を落とす</b><small>発射口は左右に動く・玉1個でメダル1枚</small></li>
-      <li data-kinds="plinko"><b>カードの数字の穴でマスが光る</b><small>列がそろうとメダル（そろうほど多い）</small></li>
-      <li data-kinds="smartball"><b>緑を長く押して、離すと打つ</b><small>長いほど強い。強すぎると溝へ（輪の赤）</small></li>
-      <li data-kinds="smartball"><b>穴の数字の枚数がもらえる</b><small>弱いと戻ってくる（打ち直しはタダ）</small></li>
       <li data-kinds="slot"><b>緑でレバー（メダル3枚）</b><small>リプレイがそろうと次はタダ</small></li>
       <li data-kinds="slot"><b>オレンジで左から1つずつ止める</b><small>5本のラインのどれかにそろえばメダル</small></li>
       <li data-kinds="slot"><b>ランプが光ったらボーナス</b><small>7を3つでBIG・BARを3つでREG</small></li>
@@ -373,7 +373,7 @@
       <li data-kinds="race"><b>1周目の1マークに注目</b><small>差しを狙う艇が、まれにVモンキーかスコーピオンターンを繰り出します。技が決まっても、先頭を守れるかはその後の攻防次第です。</small></li>
       <li data-kinds="race"><b>「リプレイ」で勝負どころを見る</b><small>スリット・1マーク・先頭交代・ゴールから記録のある場面を選べます。バーを動かすと一時停止。「結果へ」で着順と払戻に戻れます。</small></li>
       <li data-kinds="race"><b>当たれば 賭けた枚数 × オッズ</b><small>フライングの番号を含む券は返還（そのまま戻る）。「成績」に的中率・回収率・選手別・モーター別</small></li>
-      <li data-kinds="pusher tower croon plinko smartball slot race"><b>メダルは「交換所」で景品に</b><small>台から景品は出ない</small></li>
+      <li data-kinds="pusher tower croon slot race"><b>メダルは「交換所」で景品に</b><small>台から景品は出ない</small></li>
     </ol>
     <div class="howto-more">
       <details data-kinds="plush"><summary>くわしく</summary><ul>
@@ -400,14 +400,6 @@
         <li>溝の縁が緑の段はゆっくり回る狙い目</li>
         <li>×? は入ってから決まる。1段目の ×1 は賭けた分がもどる</li>
         <li>3段目の HOLD が埋まると、チャンスに入りやすい</li>
-      </ul></details>
-      <details data-kinds="plinko"><summary>くわしく</summary><ul>
-        <li>真ん中の FREE は最初から光っている。カード1枚で玉7個</li>
-        <li>列のメダルは 1本目 2枚・5・8・12・25枚</li>
-      </ul></details>
-      <details data-kinds="smartball"><summary>くわしく</summary><ul>
-        <li>穴の数字：上の2段は 1・2、3段目は 8・10、下の段は 10・25</li>
-        <li>強さは「打つ」のまわりの輪と、台の右のランプ（白い印は前の強さ）</li>
       </ul></details>
       <details data-kinds="race"><summary>くわしく</summary><ul>
         <li>賭け方はボートレースと同じ 7 つ。単勝＝1着・複勝＝2着までに入る（6 艇なので 2 着まで）</li>
