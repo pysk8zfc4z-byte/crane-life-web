@@ -21,8 +21,8 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="クレーン生活">
-  <script type="module" crossorigin src="./assets/index-BLLQqZYD.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Dmab3S7z.css">
+  <script type="module" crossorigin src="./assets/index-C3vPr1nG.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-nMlWaHEM.css">
 </head>
 <body>
   <!-- ホーム（初期画面。src/ui/home.ts）：入口は クレーンゲーム・メダルゲーム・ビデオゲーム -->
@@ -30,14 +30,21 @@
     <div class="home-sky" aria-hidden="true"><i class="home-aurora"></i><i class="home-floor"></i><i class="home-spark s1"></i><i class="home-spark s2"></i><i class="home-spark s3"></i><i class="home-spark s4"></i><i class="home-spark s5"></i></div>
     <section class="home-panel home-main">
       <header class="home-top">
-        <span class="home-pill home-wallet" aria-label="所持金"><span class="home-yen">¥</span><b class="home-money">3,000</b></span>
-        <span class="home-pill home-medal" aria-label="メダル"><i class="home-coin" aria-hidden="true"></i><b class="home-medals">0</b></span>
+        <button id="update-open" class="home-update" type="button" aria-haspopup="dialog" aria-controls="update">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 10a8.6 8.6 0 0 0-14-4.6L3.4 8.5M3.5 14a8.6 8.6 0 0 0 14 4.6l3.1-3.1M3.4 3v5.5H9m11.6 12.4v-5.5H15"/></svg>
+          <span id="update-label">更新</span>
+        </button>
+        <span class="home-balances">
+          <span class="home-pill home-wallet" aria-label="所持金"><span class="home-yen">¥</span><b class="home-money">3,000</b></span>
+          <span class="home-pill home-medal" aria-label="メダル"><i class="home-coin" aria-hidden="true"></i><b class="home-medals">0</b></span>
+        </span>
         <button class="home-icon" type="button" data-act="settings" aria-label="設定"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Zm8.2 4.7-1.8-.3a6.6 6.6 0 0 1-.6 1.5l1 1.5-1.8 1.8-1.5-1a6.6 6.6 0 0 1-1.5.6l-.3 1.8h-2.6l-.3-1.8a6.6 6.6 0 0 1-1.5-.6l-1.5 1-1.8-1.8 1-1.5a6.6 6.6 0 0 1-.6-1.5l-1.8-.3v-2.6l1.8-.3c.1-.5.3-1 .6-1.5l-1-1.5 1.8-1.8 1.5 1c.5-.3 1-.5 1.5-.6l.3-1.8h2.6l.3 1.8c.5.1 1 .3 1.5.6l1.5-1 1.8 1.8-1 1.5c.3.5.5 1 .6 1.5l1.8.3v2.6Z"/></svg></button>
       </header>
       <div class="home-logo">
         <p class="home-kicker"><span>NIGHT ARCADE</span></p>
         <h1><span class="home-l1">クレーン</span><span class="home-l2">生活</span></h1>
-        <p class="home-sub">物理で動く、夜のゲームセンター</p>
+        <p class="home-sub" id="home-sub">物理で動く、夜のゲームセンター</p>
+        <p class="home-offline" id="home-offline" hidden></p>
       </div>
       <nav class="home-doors" aria-label="入口">
         <button class="door" type="button" data-door="crane" style="--ac: #ff5fb8; --ac2: #ff9fd6">
@@ -96,7 +103,10 @@
     </header>
 
     <main id="stage" class="stage">
-      <div id="loading" class="loading" role="status"><span class="spinner" aria-hidden="true"></span><span id="loading-text">台を準備中…</span></div>
+      <div id="loading" class="loading" role="status">
+        <span class="spinner" aria-hidden="true"></span><span id="loading-text">台を準備中…</span>
+        <button id="loading-retry" class="chip" type="button" hidden>もう一度開く</button>
+      </div>
       <div class="machine-bar">
         <button id="home-open" class="home-open" type="button" aria-label="ホームへ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1Z"/></svg></button>
         <button id="machine-open" class="machine-pick" type="button" aria-haspopup="dialog">
@@ -240,9 +250,11 @@
     <label id="feel-buzz-row" class="check"><input id="feel-buzz" type="checkbox" checked> 振動<small>ボタン・当たり（Android）</small></label>
     <h3 class="set-head">見た目</h3>
     <label class="check"><input id="arm-cover" type="checkbox" checked> アームのカバーを透明にする<small>2本アームの頭。中の歯車が見える</small></label>
-    <section id="update-sec" class="install-sec" aria-labelledby="update-sec-title" hidden>
-      <h3 id="update-sec-title" class="set-head">新しい版がある</h3>
-      <button id="update-open" class="chip" type="button">更新する</button>
+    <section id="offline-sec" class="install-sec" aria-labelledby="offline-title" hidden>
+      <h3 id="offline-title" class="set-head">オフラインプレイ</h3>
+      <p id="offline-status" class="pm-note" role="status"></p>
+      <progress id="offline-progress" max="100" value="0" aria-label="オフライン用のデータを保存中" hidden></progress>
+      <button id="offline-retry" class="chip" type="button" hidden>保存を再開</button>
     </section>
     <section class="install-sec" aria-labelledby="install-title">
       <h3 id="install-title" class="set-head">アプリにする</h3>
@@ -298,11 +310,11 @@
   </dialog>
 
   <dialog id="update" class="sheet update-sheet" aria-labelledby="update-title">
-    <h2 id="update-title">新しい版があります<br>更新しますか？</h2>
-    <p id="update-size" class="update-size"></p>
-    <p>お金・メダル・景品はそのまま</p>
+    <h2 id="update-title">ゲームの更新</h2>
+    <p id="update-size" class="update-size" hidden></p>
+    <p id="update-info" role="status"></p>
     <p id="update-note" class="update-note" hidden>いまの台や遊びかけのゲームは、はじめからになります。</p>
-    <div class="sheet-actions"><button id="update-later" class="chip" type="button">あとで</button><button id="update-go" class="primary" type="button">更新する</button></div>
+    <div class="sheet-actions"><button id="update-later" class="chip" type="button">閉じる</button><button id="update-go" class="primary" type="button" hidden>更新する</button></div>
   </dialog>
 
   <dialog id="limit" class="sheet limit-sheet" aria-labelledby="limit-title">
@@ -517,12 +529,16 @@
     // 本体が読めない時（圏外・公開し直した直後の古いページ・古いブラウザ）に、「準備中」のまま固まらないようにする
     (function () {
       var curtain = document.getElementById('loading'), text = document.getElementById('loading-text');
+      var retry = document.getElementById('loading-retry');
+      retry.addEventListener('click', function () { location.reload(); });
       function waiting() { return curtain && !curtain.classList.contains('done') && !curtain.classList.contains('failed'); }
       window.addEventListener('error', function (e) {
         var t = e.target;
-        if (!t || (t.tagName !== 'SCRIPT' && t.tagName !== 'LINK') || !waiting()) return;
+        if (!t || (t.tagName !== 'SCRIPT' && !(t.tagName === 'LINK' && t.rel === 'stylesheet')) || !waiting()) return;
         curtain.classList.add('failed');
-        text.textContent = '読み込めませんでした。電波を確かめて、ページを開き直してください。';
+        text.textContent = 'ネットに接続して、起動の準備を続けてください。';
+        retry.hidden = false;
+        window.addEventListener('online', function () { if (curtain.classList.contains('failed')) location.reload(); }, {once: true});
       }, true);
       setTimeout(function () { if (waiting()) text.textContent = '読み込みに時間がかかっています…'; }, 20000);
     })();

@@ -1,79 +1,313 @@
-// オフラインで遊ぶためのサービスワーカー（2026-11-20 本人「wifiでゲームを落として、オフラインでも遊べるようにはできる？」→「作る」）。
-// `npm run build` の最後に vite.config.ts の offline が、このファイルをそのまま dist/sw.js に写し、中身の一覧と版を dist/version.json に書く。
-// ・はじめて開いた時に、ゲームの全部をこの端末に保存する。そのあとは電波が無くても、保存した物から開く
-// ・公開し直しても、ここは勝手に落とさない・入れ替えない（2026-12-08）。画面が version.json を見比べて「更新しますか？ 約 n MB」と聞き、
-//   「更新する」で変わったファイルだけ落として、META の current を書き換える（src/ui/updatePrompt.ts）。ここは current の版の保存から出すだけ
-// ・保存データ（お金・景品など）は localStorage にあり、ここでは触らない
-// ・ほかのタブが更新しても、前の版のまま開いているタブには前の版の物を出す（2026-12-08 BUG-03）。前の版の保存は、使うタブが無くなってから画面が消す（updatePrompt.ts の tidy）
-const META = 'cranelife-meta', PREFIX = 'crane-life-';
+const RELEASE = {"version":"5605fcbd3087","files":{"assets/appliances-DUDPU7Yb.webp":["691eb60709fb",94262],"assets/arm-head-DPvWG-m0.glb":["b023f1de235b",1243176],"assets/board-DqcKDQg0.webp":["48a353209ee6",37482],"assets/bridge-CJVhkLGM.webp":["9457eaafa1ca",12230],"assets/bridge-hardware-D0awcwUm.glb":["98bc59eb6612",27984],"assets/clocks-CrmW0kmJ.webp":["9006c5908075",128788],"assets/croon-DP3EhnAj.webp":["61bc01f4ec38",8038],"assets/drop-CRHAx95e.js":["0e4580fe0b40",24901],"assets/drop-Ct6hWE6H.css":["81f9c824e5cd",1619],"assets/drop-IsYaFBVS.webp":["9c7a66136d91",28430],"assets/flight-C9h29prm.webp":["1e075fbd548b",14538],"assets/flight-CdCkffxy.css":["ef4b9494d4f5",1099],"assets/flight-DZB2imV3.js":["4d90e1b7cf58",14254],"assets/gen-jean-CdbShlT-.webp":["5a1ebca90bd4",77722],"assets/gen-leo-Csl5nv0b.webp":["6653ad651643",59628],"assets/gen-luca-S2EjbQ3V.webp":["07216d2422a3",46258],"assets/gomoku-Cg_3cvWi.css":["5a1edbb76978",3151],"assets/gomoku-CnzNiIu4.js":["471a7f18d3ca",11365],"assets/gomoku-zvhhpXJW.svg":["8d3c97652b20",1160],"assets/gomokuWorker-BlmT93hC.js":["aafed5007908",3324],"assets/hakurai-waist-panel--9PCVP5e.webp":["604e503d5a1a",370918],"assets/hockey-DvKNpTK3.js":["d35275a87722",12264],"assets/hockey-DzCuNRxW.css":["d3de90157559",934],"assets/index-C3vPr1nG.js":["0bc25ed5f4cb",646464],"assets/index-nMlWaHEM.css":["3eea36dce6c6",32244],"assets/jump-D1H3z6zX.js":["ef3839f63435",9346],"assets/jump-DcBB2Svh.webp":["604579b7d412",9430],"assets/jump-afBn_IKO.css":["930ac527f236",787],"assets/komadai-BmCFXDtd.webp":["e0da6917cc4b",7850],"assets/kou-gen-CfffIAgs.webp":["f53a7aab4d44",66738],"assets/kou-kin-Dkyv75VX.webp":["3055332a7f34",74968],"assets/kou-taiga-CzaOHZuj.webp":["264eee7d8ace",55852],"assets/kou-tetsu-zQCTqeML.webp":["d38d4bf75ee7",61354],"assets/lightsout-DMIkWqYA.js":["7be10bb3dbf8",8177],"assets/lightsout-ixDmsFlX.svg":["8fbf8ec5af8a",1020],"assets/lightsout-zszkaJUA.css":["0d671349d9c2",3357],"assets/luxury-DXtvWj0b.webp":["ff2793ed575e",130618],"assets/mahjong-9p_Nh3VV.css":["2e3cf8f99616",6795],"assets/mahjong-C_o0WL7H.js":["79458e15127e",48012],"assets/mahjong-MzDSC9eT.webp":["9a2ccd13d195",25764],"assets/mascots-jK7mVfpP.webp":["d693999133e3",169756],"assets/mask-4sCQXVaZ.webp":["9e27da709f70",41872],"assets/merge-BlHy5tlq.js":["670f2e3d14ae",15170],"assets/merge-DhgDdh3Y.css":["20860a91f065",685],"assets/merge-Dk1l7pAq.webp":["f3acf348d464",21312],"assets/mochiArt-fXTFemua.js":["1c0cc9dafeb3",2103],"assets/pieces-C1N2mpiX.webp":["ff39455e7936",328026],"assets/plinko-Csr5ZUud.webp":["fac4f4389e98",9788],"assets/plush2-BkAaqTiz.webp":["4e6595767c1e",11694],"assets/plush3-DJumm7x3.webp":["b85fcabc1745",11092],"assets/puku-B2q5QFfz.webp":["d5141f7e8222",12492],"assets/puku-DCSKcw2D.js":["ad4bb4c9b8bc",27864],"assets/puku-kZoTsCPw.css":["4161967ffc65",1463],"assets/pusher-B4pnZNqO.webp":["643b21de4368",13538],"assets/pusher-hall-CiYl76hX.webp":["a291f54db83a",15980],"assets/pusher-set-DHWSsV-1.glb":["50344ed85e4e",918972],"assets/race-CbQGS6Xx.webp":["c412c719fc06",15156],"assets/race-fleet-DImmjc9w.glb":["8e7fd79e4f16",693048],"assets/race-foam-HHCOzTiQ.webp":["f35f841d2bf2",70980],"assets/race-rider-CTZVJgx6.glb":["bd869783f091",645988],"assets/race-sky-Ca9iNuru.webp":["ebaac0fdef31",114960],"assets/race-sky-day-J7JbvvC9.webp":["6cf9825b497e",90152],"assets/race-sky-night-CYFLSmgf.webp":["e7be772dbe15",99222],"assets/race-sky-rain-D9kCCEw1.webp":["645bb5bce910",54780],"assets/race-spray-BomeicTh.webp":["7c8d88c7570a",141434],"assets/race-venue-Gb4S2d-X.glb":["9195450deaba",1083264],"assets/race-water-Bn1gg_Cx.webp":["4ddd8acefd0a",154950],"assets/reversi-D9hbpVTM.js":["0a69897115c4",9574],"assets/reversi-mPrSxWvJ.css":["e6022a6f01a3",3872],"assets/reversiWorker-B5_80FCl.js":["d0339019c748",1973],"assets/rod-DsH2xmuH.webp":["aac9d34f0851",10708],"assets/sen-gou-CRJwmLrm.webp":["812ea6eb9300",63026],"assets/sen-jin-Cr2nAO0H.webp":["2598b9faa80d",78128],"assets/sen-kai-BwZGKskd.webp":["ca6e655d02f6",67266],"assets/shogi-0BwgUnOT.webp":["16f2fb95d78d",32212],"assets/shogi-De8pD_gz.css":["af26ad6c5686",2270],"assets/shogi-T475eTMr.js":["20b56c322b14",16250],"assets/shogiWorker-CuYBNrjm.js":["784b0f5b94fb",4919],"assets/shooter-C8ccMbbC.js":["d7ad433a5618",25095],"assets/shooter-COYtDGwu.css":["3791045f211c",1043],"assets/shooter-CuMmOSxq.webp":["8398ca5b1723",36848],"assets/slant-CRd0Xxx0.webp":["15f435a5ee37",8280],"assets/slot-DcsodP8e.webp":["7a0919c1c00c",12652],"assets/smartball-CM2_rvkp.webp":["0c9c78de3db4",13290],"assets/snack-photos-D3zRmfYX.webp":["25e51677da00",189322],"assets/standard-DyXzjG1B.webp":["54adf4e67ab6",8400],"assets/sudoku-BhrB5idv.js":["5ee5f483d228",3243],"assets/sudoku-ByTH7cge.js":["9721b18db2da",9684],"assets/sudoku-ChZCgrcu.css":["1280c5a2a007",2736],"assets/sudoku-Dq6cbLmD.svg":["720020f81512",1446],"assets/sudokuWorker-CM9CcclB.js":["469dadedab50",2890],"assets/tabby-C3vefzqX.webp":["8663856a2e31",29336],"assets/takoyaki-DnqX_Zxd.webp":["9d11c800791a",10610],"assets/timer-DqR5NrTd.webp":["78a7be9871a6",12354],"assets/title-Dac7qESZ.webp":["0aab1c93a68a",53340],"assets/tower-BFL-BXtb.webp":["d1f5e1e6c7da",13688],"assets/triple-Cxl_wXIR.webp":["9e5b5eba8430",9264],"assets/worker-I-0-ewUM.js":["2a249a00ee73",1734434],"icon-180.png":["5370dc152eda",31741],"icon-192.png":["b66113d9516d",35125],"icon-512.png":["c71ed04de32c",180425],"icon-maskable-512.png":["ce21c2a1a380",159393],"icon.svg":["b274ae24d4a3",1677],"index.html":["6ec7ea908df4",14309],"manifest.webmanifest":["a1f3b51ee568",405],"og.jpg":["88b4d9c8577d",152947],"sfx/sa3-amb.m4a":["467719e1873e",258875],"sfx/sa3-bgm.m4a":["28ccb31243a0",1462197],"sfx/sa3-core.m4a":["1dd5e67790a5",362219],"sfx/sa3-games-a.m4a":["2bb8f97383c4",464183],"sfx/sa3-games-b.m4a":["5d284c8b4960",478584],"sfx/sa3-games-c.m4a":["8931a727c797",278125],"sfx/sa3-medal.m4a":["560ec3bb436a",367239],"sfx/sa3-race.m4a":["3f3ef7fe8e76",559435],"sfx/sa3-slot.m4a":["08b80cc9fb35",384764],"sfx/sa3-theme.m4a":["b46fd805a3f5",5586662],"sfx/sfx.wav":["b8c67c16c8e7",455278]},"boot":["assets/index-C3vPr1nG.js","assets/index-nMlWaHEM.css","assets/worker-I-0-ewUM.js","index.html"]};
+// 公開版だけに入るサービスワーカー。ビルド時に先頭に RELEASE（version.json と同じ物）が付く。
+// 初回以外はホームから更新するまで同じ版を使う。起動ファイルが全て失われた場合も
+// まず同じ版を復元し、公開版への入れ替えはプレイヤーの操作を待つ。
+const META = 'cranelife-meta', PREFIX = 'crane-life-', BACKUP = 'cranelife-start';
+const SCOPE = self.registration.scope;
+const MATCH = {ignoreVary: true, ignoreSearch: true};
+const online = () => self.navigator.onLine !== false;
+const safe = promise => promise.catch(() => undefined);
 
-const getMeta = async name => (await (await caches.open(META)).match(name))?.json();
-/** どの画面をどの版で開いたか（META の client/<画面の番号>）。もう無い画面の分は消す（画面を開くのは待たせない） */
-async function remember(id, version) {
-  const meta = await caches.open(META), open = (await self.clients.matchAll({includeUncontrolled: true})).map(c => c.id);
-  for (const req of await meta.keys()) if (req.url.includes('/client/') && !open.some(o => req.url.endsWith(o))) await meta.delete(req);
-  await meta.put(`client/${id}`, new Response(JSON.stringify(version)));
+async function read(name, store = META) {
+  const hit = await (await caches.open(store)).match(name, {ignoreVary: true});
+  return hit?.json();
+}
+async function write(name, data, store = META) {
+  await (await caches.open(store)).put(name, new Response(JSON.stringify(data)));
+}
+async function current() {
+  const v = await safe(read('current'));
+  if (v?.version && v.files?.['index.html']) return v;
+  // 索引だけ消えた時にも、予備の版を使う。新しい版へ勝手に切り替えない。
+  const stored = await safe(read('current', BACKUP));
+  if (stored?.version && stored.files?.['index.html']) {
+    await safe(write('current', stored));
+    return stored;
+  }
+}
+
+// 以前の版には boot が無い。その時も同じ4種類を保護する。
+const startup = v => v.boot ?? Object.keys(v.files).filter(f =>
+  f === 'index.html' || /^assets\/(index-[^/]+\.(js|css)|worker-[^/]+\.js)$/.test(f));
+const spareKey = (v, f) => 'boot/' + v.files[f][0];
+
+async function verified(res, hash) {
+  if (!res?.ok) return;
+  const data = await res.arrayBuffer();
+  const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
+  if (Array.from(bytes, n => n.toString(16).padStart(2, '0')).join('').startsWith(hash)) {
+    // 本文は展開ずみ。圧縮前の Content-Length や Content-Encoding を写さない。
+    return new Response(data, {headers: {'content-type': res.headers.get('content-type') || 'application/octet-stream'}});
+  }
+}
+
+async function retrieve(v, f) {
+  if (!online()) return;
+  const hash = v.files[f][0], abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), 30000);
+  try {
+    // ハッシュ付きは画面が取ったばかりの HTTP キャッシュも使える。
+    const hashed = f.startsWith('assets/');
+    const res = await fetch(hashed ? f : `${f}?dl=${hash}`, {signal: abort.signal, cache: hashed ? 'default' : 'no-store'});
+    return await verified(res, hash);
+  } finally { clearTimeout(timer); }
+}
+
+// 版をまたいで index.html を混ぜないように、起動用の予備を中身のハッシュで保存する。
+async function ensureStart(v) {
+  const cache = await caches.open(PREFIX + v.version), backup = await safe(caches.open(BACKUP));
+  const files = startup(v);
+  const copies = await Promise.all(files.map(async f => {
+    const hash = v.files[f][0], key = spareKey(v, f);
+    const main = await safe(cache.match(f, MATCH).then(r => verified(r, hash)));
+    let body = main;
+    if (!body && backup) body = await safe(backup.match(key).then(r => verified(r, hash)));
+    body ??= await safe(retrieve(v, f));
+    if (!body) return;
+    if (!main) await safe(cache.put(f, body.clone()));
+    if (backup && !(await safe(backup.match(key)))) await safe(backup.put(key, body.clone()));
+    return body;
+  }));
+  if (copies.some(r => !r)) return;
+  return copies[files.indexOf('index.html')];
+}
+
+async function rememberStart(v) {
+  const cache = await caches.open(BACKUP);
+  const keep = new Set(Object.keys(v.files).map(f => new URL(spareKey(v, f), SCOPE).href));
+  const entries = await cache.keys();
+  if (!startup(v).every(f => entries.some(r => r.url === new URL(spareKey(v, f), SCOPE).href))) return;
+  if ((await read('current'))?.version !== v.version) return;
+  await write('current', v, BACKUP);
+  for (const req of entries) if (req.url.startsWith(SCOPE + 'boot/') && !keep.has(req.url)) await cache.delete(req);
+}
+
+// いつも遊ぶ台を復元する時はホーム用の画像や3Dもすぐに使う。
+// 音源の保存に必要な容量を残し、余裕がある場合だけ画像や各ゲームも保護する。
+async function protectGames(v, cache, backup, remaining) {
+  const estimate = await safe(self.navigator.storage?.estimate?.() ?? Promise.resolve());
+  if (estimate?.quota && estimate.quota - estimate.usage < remaining + 32 * 1024 * 1024) return;
+  const have = new Set((await backup.keys()).map(k => k.url));
+  const missing = Object.keys(v.files).filter(f => !f.startsWith('sfx/') && f !== 'og.jpg'
+    && !have.has(new URL(spareKey(v, f), SCOPE).href));
+  async function lane() {
+    while (missing.length) {
+      const f = missing.shift(), copy = await cache.match(f, MATCH);
+      if (copy) await backup.put(spareKey(v, f), copy);
+    }
+  }
+  await Promise.all(Array.from({length: 3}, lane));
 }
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
-    // もう版を覚えている（このファイルだけが変わった）：何も落とさず替わる
-    if (await getMeta('current')) return self.skipWaiting();
-    // はじめて、または 2026-12-08 より前の版から：全部保存する。前の版の画面は「更新しますか？」を出せないので、ここで新しい版にする（閉じて開き直した時から）
-    const res = await fetch(`version.json?dl=${Date.now()}`, {cache: 'no-store'});
-    if (!res.ok) throw new Error('version.json');
-    const next = await res.json(), cache = await caches.open(PREFIX + next.version);
-    const olds = await Promise.all((await caches.keys()).filter(k => k.startsWith(PREFIX) && k !== PREFIX + next.version).map(k => caches.open(k)));
-    const need = [];
-    for (const f of Object.keys(next.files)) {
-      // assets/ は名前に中身のハッシュが付く＝前の版と同じ名前なら同じ中身
-      let hit;
-      if (f.startsWith('assets/')) for (const o of olds) if ((hit = await o.match(f, {ignoreVary: true}))) break;
-      if (hit) await cache.put(f, hit);
-      else need.push(new Request(f, {cache: 'reload'}));   // 古い版の HTTP の保存を使わず、公開先から取り直す
-    }
-    await cache.addAll(need);
-    await (await caches.open(META)).put('next', new Response(JSON.stringify(next)));
+    if (await current()) return self.skipWaiting();
+    // 大きい音源・追加ゲームの失敗で起動用の保存まで落とさない。
+    // 古いワーカーがまだ動いている場合は、新しい起動用の保存が完了するまで置き換えない。
+    const entry = await safe(ensureStart(RELEASE));
+    if (entry) await safe(write('next', RELEASE));
+    else if (self.registration.active) throw new Error('起動ファイルを準備中');
   })());
 });
 
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
-    const next = await getMeta('next');
-    if (next) {
-      const meta = await caches.open(META);
-      await meta.put('current', new Response(JSON.stringify(next)));
-      await meta.delete('next');
-      for (const key of await caches.keys()) if (key.startsWith(PREFIX) && key !== PREFIX + next.version) await caches.delete(key);
-    }
+    const next = await safe(read('next'));
+    if (next && !await current()) await safe(write('current', next));
+    if (next) await safe(caches.open(META).then(meta => meta.delete('next')));
+    const v = await current();
+    if (v && (next || await safe(ensureStart(v)))) await safe(rememberStart(v));
     await self.clients.claim();
   })());
 });
 
+// 初回の保存と、画面からの同じ画像の要求が重なっても、取得・書き込みは1回だけにする。
+const inFlight = new Map();
+function loadMissing(v, f, cache) {
+  const key = v.version + '/' + f;
+  if (!inFlight.has(key)) {
+    inFlight.set(key, (async () => {
+      const hit = await cache.match(f, MATCH);
+      if (hit) return {body: hit, saved: true};
+      const spare = await safe(caches.open(BACKUP).then(c => c.match(spareKey(v, f))));
+      const body = spare ?? await safe(retrieve(v, f));
+      if (!body) return;
+      const saved = await cache.put(f, body.clone()).then(() => true, () => false);
+      return {body, saved};
+    })().finally(() => inFlight.delete(key)));
+  }
+  return inFlight.get(key);
+}
+
+// 途中で画面を閉じても、再起動・通信の復帰時は不足分だけ保存する。現在の版以外は取りに行かない。
+let filling, queued = false;
+async function fill() {
+  const v = await current() ?? RELEASE;
+  const cache = await caches.open(PREFIX + v.version);
+  const entry = await ensureStart(v);
+  if (!entry) return notify('partial', 0, 0);
+  if (!await current()) await write('current', v);
+  await safe(rememberStart(v));
+  const names = Object.keys(v.files), have = new Set((await cache.keys()).map(k => k.url));
+  const backup = await safe(caches.open(BACKUP));
+  const missing = names.filter(f => !have.has(new URL(f, SCOPE).href));
+  const total = names.reduce((sum, f) => sum + v.files[f][1], 0);
+  let done = total - missing.reduce((sum, f) => sum + v.files[f][1], 0), last = -1;
+  const progress = () => {
+    const pct = Math.floor(100 * done / total);
+    if (pct !== last) { last = pct; return notify('saving', done, total); }
+  };
+  async function save(queue) {
+    if (!queue.length) return;
+    async function lane() {
+      while (queue.length) {
+        const f = queue.shift();
+        const result = await loadMissing(v, f, cache);
+        if (!result?.saved) continue;
+        done += v.files[f][1];
+        if (online()) await progress();
+      }
+    }
+    await Promise.all(Array.from({length: 5}, lane));
+  }
+  // 音源の保存中に閉じても、各台と画像の予備はすでに使える。音源は合成音で代用できる。
+  if (missing.length && online()) await progress();
+  await save(missing.filter(f => !f.startsWith('sfx/')));
+  if ((await current())?.version !== v.version) return;
+  if (backup) await safe(protectGames(v, cache, backup, total - done));
+  await save(missing.filter(f => f.startsWith('sfx/')));
+  if ((await current())?.version !== v.version) return;
+  await notify(done === total ? 'ready' : 'partial', done, total);
+}
+
+async function notify(state, done = 0, total = 0) {
+  const windows = await self.clients.matchAll({type: 'window'});
+  for (const client of windows) client.postMessage({type: 'crane-offline', state, done, total});
+}
+self.addEventListener('message', event => {
+  if (event.data?.type === 'crane-repair' && event.ports?.[0] && event.source?.url?.startsWith(SCOPE)) {
+    event.waitUntil(safe(repair()).then(ok => event.ports[0].postMessage(!!ok)));
+    return;
+  }
+  if (event.data?.type !== 'crane-prepare') return;
+  // 切断前の処理がまだ終わっていない間に再接続した場合も、続きの要求を取りこぼさない。
+  if (filling) queued = true;
+  else filling = (async () => {
+    try {
+      do {
+        queued = false;
+        await fill().catch(() => safe(notify('unavailable')));
+      } while (queued);
+    } finally { filling = null; }
+  })();
+  event.waitUntil(filling);
+});
+
+// 別のタブが更新しても、開いたままのゲームにはその版の音や追加ゲームを返す。
+async function remember(id, version) {
+  const meta = await caches.open(META), open = (await self.clients.matchAll({includeUncontrolled: true})).map(c => c.id);
+  for (const req of await meta.keys()) if (req.url.includes('/client/') && !open.some(o => req.url.endsWith(o))) await meta.delete(req);
+  await write(`client/${id}`, version);
+}
+
+// 元の版を復元できない時だけの最小のホーム。自動的に公開中の別の版を出してはいけない。
+async function repair() {
+  const v = await current();
+  if (!online() || !v || v.version === RELEASE.version) return false;
+  if (await ensureStart(v)) return true;
+  if (!await ensureStart(RELEASE)) return false;
+  if ((await current())?.version !== v.version) return true;
+  await write('current', RELEASE);
+  await safe(rememberStart(RELEASE));
+  return true;
+}
+
+// 保存領域ごと消された場合など、ブラウザのエラー画面へ落とさない。
+function recovery(offer = false) {
+  return new Response(`<!doctype html><html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>クレーン生活</title>
+<style>body{margin:0;display:grid;place-items:center;min-height:100svh;background:radial-gradient(ellipse at top,#352158,#100b21 72%);color:#fff;text-align:center;font:16px/1.8 system-ui}
+main{max-width:23em;padding:24px}small{color:#8ff9fa;letter-spacing:.25em;font-weight:800}h1{margin:4px 0;font-size:28px}p{color:#dcd6ee}button{margin:10px auto;padding:12px 32px;border:0;border-radius:40px;background:#77f1df;color:#14102a;font:inherit;font-weight:800}</style>
+<main><small>クレーン生活</small><h1>起動の準備が必要です</h1>
+<p role="status">${offer ? '保存した版を復元できませんでした。<br>ゲームを更新して開きますか？' : 'ネットに接続して、ゲーム本体を<br>この端末に保存してください。'}</p>
+<button id="update-open" data-offline-retry type="button" ${offer ? 'style="background:#ffda70"' : ''}>${offer ? '更新して開く' : 'もう一度開く'}</button></main>
+<script>
+const button = document.querySelector('button');
+// ワーカー側の接続表示が遅れても、圏外の画面で更新を勧めない。
+function offline() {
+  button.textContent = 'もう一度開く';
+  button.removeAttribute('style');
+  document.querySelector('p').textContent = 'ネットに接続して、ゲーム本体をこの端末に保存してください。';
+}
+if (!navigator.onLine) offline();
+addEventListener('offline', offline);
+button.onclick = () => {
+  if (!${offer} || !navigator.onLine || !navigator.serviceWorker.controller) return location.reload();
+  const channel = new MessageChannel();
+  button.disabled = true;
+  button.textContent = '準備中…';
+  channel.port1.onmessage = e => {
+    if (e.data) return location.reload();
+    button.disabled = false;
+    button.textContent = 'もう一度更新する';
+    document.querySelector('p').textContent = '通信と空き容量を確認してから、もう一度お試しください。';
+  };
+  navigator.serviceWorker.controller.postMessage({type:'crane-repair'}, [channel.port2]);
+};
+addEventListener('online',()=>location.reload(),{once:true})</script></html>`,
+    {headers: {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store'}});
+}
+
+async function navigate(event) {
+  const now = await current();
+  const v = now ?? RELEASE;
+  const index = await safe(ensureStart(v));
+  if (index) {
+    if (!now) await safe(write('current', v));
+    if (event.resultingClientId) event.waitUntil(safe(remember(event.resultingClientId, v.version)));
+    event.waitUntil(safe(rememberStart(v)));
+    return index;
+  }
+  if (now) return recovery(online() && now.version !== RELEASE.version);
+  if (online()) {
+    const live = await safe(fetch(event.request));
+    if (live?.ok) return live;
+  }
+  return recovery();
+}
+
+async function resource(event, f) {
+  const req = event.request, now = await current();
+  if (now) {
+    const old = await safe(read('old')) ?? [];
+    const tab = old.length && event.clientId && await safe(read(`client/${event.clientId}`));
+    const versions = [now.version, ...old];
+    if (old.includes(tab)) versions.unshift(tab);
+    for (const version of new Set(versions)) {
+      const hit = await (await caches.open(PREFIX + version)).match(req, MATCH);
+      if (hit) return hit;
+    }
+    if (now.files[f]) {
+      const result = await loadMissing(now, f, await caches.open(PREFIX + now.version));
+      if (result) return result.body.clone();
+      // 本体だけ保存して出かけた場合でも、未保存の音源は合成音で代用できる。
+      // 未保存の画像は UI 側でアプリアイコン、素材は簡易描画に切り替える。代替品を保存はしない。
+      if (f.startsWith('sfx/') || req.destination === 'image') return new Response(null, {status: 204});
+      return new Response(null, {status: 503});
+    }
+  }
+  return fetch(req);
+}
+
 self.addEventListener('fetch', event => {
   const req = event.request, url = new URL(req.url);
-  // ?dl= は更新のための取り直し（updatePrompt.ts）：保存した物を返さず、そのままネットへ
-  if (req.method !== 'GET' || url.origin !== location.origin || url.searchParams.has('dl')) return;
-  event.respondWith((async () => {
-    const now = await getMeta('current');
-    if (!now) return fetch(req);
-    let cache = await caches.open(PREFIX + now.version);
-    // ページを開く時は、いつも保存した index.html（URL に ?v=2 などが付いていても）
-    if (req.mode === 'navigate') {
-      if (event.resultingClientId) event.waitUntil(remember(event.resultingClientId, now.version).catch(() => { /* なくてもよい */ }));
-      return (await cache.match('index.html', {ignoreVary: true})) ?? fetch(req);
-    }
-    // ignoreVary：保存した時（Origin なし）と読む時（モジュールの読み込みは Origin あり）で、Vary の付いた返事が別物とみなされて出せなかった
-    const opt = {ignoreSearch: true, ignoreVary: true}, old = (await getMeta('old')) ?? [];
-    if (old.length) {
-      // 前の版で開いているタブには、その版から。音のファイルは版が変わっても名前が同じなので、いまの版から出すと中身がずれる
-      const v = event.clientId && await getMeta(`client/${event.clientId}`);
-      if (old.includes(v)) cache = await caches.open(PREFIX + v);
-    }
-    let hit = await cache.match(req, opt);
-    // Worker からの読み込みなど、どの画面の物か分からない時は、前の版も見る（assets/ は名前に中身のハッシュが付く）
-    for (const o of old) hit ??= await (await caches.open(PREFIX + o)).match(req, opt);
-    if (hit) return hit;
-    try { return await fetch(req); } catch { return new Response('', {status: 504, statusText: 'offline'}); }
-  })());
+  if (req.method !== 'GET' || !url.href.startsWith(SCOPE)) return;
+  const f = url.pathname.slice(new URL(SCOPE).pathname.length);
+  // 配布ページの ?dl= 付きブックマークも、機内モードで開ける。別ページの試作や更新用の取得は対象外。
+  if (req.mode === 'navigate') {
+    if (!f || f === 'index.html') event.respondWith(navigate(event).catch(() => recovery()));
+    return;
+  }
+  if (url.searchParams.has('dl') || f.startsWith('medal-lab/')) return;
+  event.respondWith(resource(event, f).catch(async () => (online() && await safe(fetch(req))) || new Response(null, {status: 503})));
 });
