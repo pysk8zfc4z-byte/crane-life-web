@@ -21,8 +21,8 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="クレーン生活">
-  <script type="module" crossorigin src="./assets/index-BRG99CDX.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C5_CXuwi.css">
+  <script type="module" crossorigin src="./assets/index-CtkRB-dM.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BNkAe5W1.css">
 </head>
 <body>
   <!-- ホーム（初期画面。src/ui/home.ts）：入口は クレーンゲーム・メダルゲーム・ビデオゲーム -->
@@ -122,10 +122,15 @@
           <span class="pick-now"><small id="ch-pick-stage"></small><b class="pick-name" id="ch-pick-label"></b></span><small class="pick-note" id="ch-pick-moves" hidden></small><span class="pick-change" aria-hidden="true">ステージ ▸</span>
         </button>
       </div>
+      <div id="booths" role="group" aria-label="橋渡しのブースを移動" hidden>
+        <button type="button" data-bay="0" aria-pressed="true"><span>A</span>左</button>
+        <button type="button" data-bay="1" aria-pressed="false"><span>B</span>右</button>
+      </div>
       <div id="toast" class="toast" role="status" aria-live="polite"></div>
       <div id="views" class="views" role="group" aria-label="視点"></div>
       <p class="drag-hint" id="drag-hint">ドラッグで回す・ピンチで拡大・2回タップで視点を戻す</p>
       <button id="help-open" class="help" type="button" aria-label="遊び方">？</button>
+      <button type="button" id="review-open" class="practice" aria-haspopup="dialog" aria-label="直前の一手をリプレイ" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/><path d="M10 8v9l7-4.5z" fill="currentColor" stroke="none"/></svg>リプレイ</button>
       <button id="practice-open" class="practice" type="button" hidden>練習</button>
       <button id="demo" class="practice demo" type="button" hidden>お手本</button>
       <button id="timer-open" class="practice" type="button" hidden>目標 10.00秒</button>
@@ -233,13 +238,28 @@
     <div class="shelf-head"><h2 id="sound-title">設定</h2><button id="sound-close" class="chip" type="button">閉じる</button></div>
     <h3 class="set-head">音</h3>
     <label class="check"><input id="sound-on" type="checkbox" checked> 音を出す</label>
-    <div class="levels">
-      <label for="lv-mech">機械音<small>モーター・鎖</small></label><input id="lv-mech" data-bus="mech" type="range" min="0" max="100">
-      <label for="lv-hit">手ごたえ<small>フック・箱・取り出し口</small></label><input id="lv-hit" data-bus="hit" type="range" min="0" max="100">
-      <label for="lv-jingle">ジングル<small>コイン・獲得</small></label><input id="lv-jingle" data-bus="jingle" type="range" min="0" max="100">
-      <label for="lv-amb">店内<small>響き・物音</small></label><input id="lv-amb" data-bus="amb" type="range" min="0" max="100">
-      <label for="lv-bgm">BGM<small>遠くの台の曲</small></label><input id="lv-bgm" data-bus="bgm" type="range" min="0" max="100">
+    <div id="bridge-ost" class="bridge-ost" role="group" aria-labelledby="bridge-song-label">
+      <div class="bridge-cover" aria-hidden="true"></div>
+      <label for="bridge-track" id="bridge-song-label">橋渡しの曲</label>
+      <span id="bridge-now" role="status"></span>
+      <button id="bridge-skip" type="button" aria-label="次の曲へ" title="次の曲へ" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5Q4 3 6 4l10 7q1.5 1 0 2L6 20q-2 1-2-1zm14 0a1.5 1.5 0 0 1 3 0v14a1.5 1.5 0 0 1-3 0z"/></svg>
+      </button>
+      <select id="bridge-track">
+        <option value="auto">2曲を交互に再生</option>
+        <option value="off">曲なし</option>
+      </select>
     </div>
+    <div class="levels">
+      <label for="lv-mech">機械音<small>モーター・鎖</small><small class="bridge-level">ボタン・移動・昇降</small></label><input id="lv-mech" data-bus="mech" type="range" min="0" max="100">
+      <label for="lv-hit">手ごたえ<small>フック・箱・取り出し口</small><small class="bridge-level">爪・バー・箱・取出口</small></label><input id="lv-hit" data-bus="hit" type="range" min="0" max="100">
+      <label for="lv-jingle">ジングル<small>コイン・獲得</small><small class="bridge-level">コイン・合図・獲得</small></label><input id="lv-jingle" data-bus="jingle" type="range" min="0" max="100">
+      <label for="lv-amb">店内<small>響き・物音</small><small class="bridge-level">空調・足音・周囲の台</small></label><input id="lv-amb" data-bus="amb" type="range" min="0" max="100">
+      <label for="lv-bgm">BGM<small>ゲーム・店内の曲</small></label><input id="lv-bgm" data-bus="bgm" type="range" min="0" max="100">
+    </div>
+    <label id="bridge-guide-row" class="check"><input id="bridge-guide" type="checkbox" checked> ①と②の合図音
+      <small>ボタンを押したときに、方向ごとに違う電子音を鳴らす</small>
+    </label>
     <details class="race-levels">
       <summary>ボートレースの音量</summary>
       <div class="levels">
@@ -258,8 +278,8 @@
     <section id="offline-sec" class="install-sec" aria-labelledby="offline-title" hidden>
       <h3 id="offline-title" class="set-head">オフラインプレイ</h3>
       <dl class="app-size">
-        <div><dt>アプリ容量</dt><dd id="app-size">約 19.2 MB</dd></div>
-        <div><dt>初回ダウンロード</dt><dd id="app-download">約 16.4 MB</dd></div>
+        <div><dt>アプリ容量</dt><dd id="app-size">約 19.3 MB</dd></div>
+        <div><dt>初回ダウンロード</dt><dd id="app-download">約 16.5 MB</dd></div>
       </dl>
       <p class="pm-note">ゲーム本体の目安です。端末での使用量はセーブデータやブラウザによって変わります。</p>
       <p id="offline-status" class="pm-note" role="status"></p>
@@ -355,10 +375,15 @@
     <ol class="howto">
       <li data-kinds="hook bridge tako plush rod timer"><b>1回 ¥100</b><small>遊ぶたびに所持金から引く（無くなるとマイナス）</small></li>
       <li data-kinds="pusher tower croon slot race"><b>メダルで遊ぶ</b><small>遊ぶたびにメダルから引く（無くなるとマイナス）</small></li>
-      <li data-kinds="hook bridge tako plush rod"><b><i class="dot dot-x"></i>緑（→）：押している間、右へ</b><small>離すと止まる</small></li>
-      <li data-kinds="hook bridge tako plush"><b><i class="dot dot-z"></i>オレンジ（↑）：押している間、奥へ</b><small>離すと下がる</small></li>
+      <li data-kinds="hook tako plush rod"><b><i class="dot dot-x"></i>緑（→）：押している間、右へ</b><small>離すと止まる</small></li>
+      <li data-kinds="hook tako plush"><b><i class="dot dot-z"></i>オレンジ（↑）：押している間、奥へ</b><small>離すと下がる</small></li>
       <li data-kinds="hook"><b>リングをフックに掛ける</b><small>板を持ち上げると、景品が落ちる</small></li>
+      <li data-kinds="bridge"><b><i class="dot dot-x"></i>1　右へ</b><small>押したまま横位置を合わせて離す</small></li>
+      <li data-kinds="bridge"><b><i class="dot dot-z"></i>2　奥へ</b><small>奥行きを合わせて離すと、自動で下降</small></li>
+      <li data-kinds="bridge" data-mode="normal"><b>A・B で隣に移動</b><small>手が終わったら移動できます。箱の位置は台ごとに残ります</small></li>
+      <li data-kinds="bridge" data-mode="normal"><b>店内から選ぶ</b><small>遊びたいブースをタップ。移動は無料です</small></li>
       <li data-kinds="bridge"><b>アームで箱をずらして落とす</b><small>箱の位置は次の回に残る</small></li>
+      <li data-kinds="bridge" data-mode="normal"><b>リプレイで直前の一手を確認</b><small>左爪か右爪を選び「接点へ」。水色は箱、オレンジはバーに当たった位置です</small></li>
       <li data-kinds="hook bridge" data-mode="challenge"><b>取り出し口に届けばクリア</b><small>はじめてのクリアで賞金・手数がベストに残る</small></li>
       <li data-kinds="tako"><b>玉をすくって、赤い穴へ</b><small>赤い穴に止まれば当たり</small></li>
       <li data-kinds="plush"><b>1体つかんで、左手前の穴へ</b><small>重いところの近くをつかむ</small></li>
@@ -460,6 +485,48 @@
     <p class="version" id="version"></p>
   </dialog>
 
+  <dialog id="review" aria-labelledby="review-title">
+    <header>
+      <b id="review-bay"></b><h2 id="review-title">リプレイ</h2>
+      <span id="review-prize"></span>
+      <button type="button" id="review-close" autofocus>閉じる</button>
+    </header>
+    <div class="review-stage">
+      <div id="review-canvas" role="img" aria-label="前の手のアームと箱の動き"></div>
+      <span id="review-phase"></span>
+      <div class="review-hits" aria-hidden="true"><span id="review-left"></span><span id="review-right"></span></div>
+    </div>
+    <section class="review-panel" aria-label="リプレイの操作">
+      <nav aria-label="リプレイの視点">
+        <button type="button" data-lens-replay="angle">斜め</button>
+        <button type="button" data-lens-replay="front">正面</button>
+        <button type="button" data-lens-replay="side">横</button>
+        <button type="button" data-lens-replay="left">左爪</button>
+        <button type="button" data-lens-replay="right">右爪</button>
+      </nav>
+      <dl>
+        <div><dt>箱の上がり幅</dt><dd id="review-lift"></dd></div>
+        <div><dt>箱の左右移動</dt><dd id="review-x"></dd></div>
+        <div><dt>箱の前後移動</dt><dd id="review-z"></dd></div>
+      </dl>
+      <div class="review-ledger">
+        <div><i class="review-box"></i>箱<i class="review-bar"></i>バー</div>
+        <output id="review-time" for="review-seek" aria-live="off"></output>
+      </div>
+      <div class="review-rail">
+        <canvas width="900" height="36" id="review-plot" aria-hidden="true"></canvas>
+        <input type="range" id="review-seek" min="0" step="1" value="0" aria-label="再生位置">
+      </div>
+      <div class="review-transport">
+        <button type="button" id="review-back" aria-label="1コマ戻す"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h2v14H3zm3 7 11-7v14z"/></svg></button>
+        <button type="button" id="review-play">再生</button>
+        <button type="button" id="review-next" aria-label="1コマ送る"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15 3h2v14h-2zm-1 7L3 3v14z"/></svg></button>
+        <button type="button" id="review-rate" aria-label="再生速度を変更"></button>
+        <button type="button" id="review-hit">接点へ</button>
+      </div>
+    </section>
+  </dialog>
+
   <dialog id="practice" class="sheet custom-sheet" aria-labelledby="practice-title">
     <!-- カスタム（2026-11-23 本人「カスタム画面は用途に合うようにUIやレイアウトを最適化してください」）：見本はいつも見える（スマホは上・PC は左）、組はタブで1つずつ、
          目盛りは − ＋ で細かく・変えた目盛りは色が変わり1つずつ初期に戻せる、反映は下にいつも出す -->
@@ -514,7 +581,7 @@
       <footer class="cs-foot">
         <button id="custom-reset" class="secondary" type="button">初期に戻す</button>
         <button id="custom-apply" class="primary" type="button">台に反映</button>
-        <p class="cs-note">閉じても反映。箱は初めの位置に戻る</p>
+        <p id="custom-note" class="cs-note" role="status"></p>
       </footer>
     </div>
   </dialog>
