@@ -21,8 +21,8 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="クレーン生活">
-  <script type="module" crossorigin src="./assets/index-S8PvVg1M.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CT22Chj8.css">
+  <script type="module" crossorigin src="./assets/index-B_sscYrT.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CV57k0SE.css">
 </head>
 <body>
   <!-- ホーム（初期画面。src/ui/home.ts）：入口は クレーンゲーム・メダルゲーム・ビデオゲーム -->
@@ -136,7 +136,7 @@
       <div id="race-live" class="race-live" hidden aria-label="レースの順位"></div>
     </main>
 
-    <section id="race-console" class="race-console" aria-label="もちねこレースの投票と結果" tabindex="0" hidden>
+    <section id="race-console" class="race-console" aria-label="ボートレースの投票と結果" tabindex="0" hidden>
       <div id="race-bet" class="race-bet" hidden></div>
       <section id="race-result" class="race-result" hidden aria-label="レース結果" aria-live="polite"></section>
     </section>
@@ -164,6 +164,7 @@
         <button id="btn-x" class="arcade arcade-x" type="button" aria-label="右へ（押している間だけ動く）" disabled>
           <span class="cap" aria-hidden="true"><svg class="arrow" viewBox="0 0 100 100"><path d="M16 39 H54 V20 L86 50 L54 80 V61 H16 Z"/></svg><b id="btn-x-word" class="word">スタート</b></span>
         </button>
+        <button type="button" id="boat-enter" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><circle cx="12" cy="12" r="2.1"/><path d="M3 9.5h18M12 14v7M4 11l6 3m10-3-6 3"/></svg><span>自分で操縦</span></button>
         <button type="button" id="race-switch" hidden>投票へ</button>
         <button id="btn-z" class="arcade arcade-z" type="button" aria-label="奥へ（離すと下がる）" disabled>
           <span class="cap" aria-hidden="true"><svg class="arrow arrow-up" viewBox="0 0 100 100"><path d="M16 39 H54 V20 L86 50 L54 80 V61 H16 Z"/></svg><b id="btn-z-word" class="word">ストップ</b></span>
