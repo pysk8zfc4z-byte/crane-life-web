@@ -21,9 +21,9 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="クレーン生活">
-  <script type="module" crossorigin src="./assets/index-DfhKV8il.js"></script>
+  <script type="module" crossorigin src="./assets/index-C3f_HL9T.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-_q_eJE03.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-CiDUmaFx.css">
 </head>
 <body>
   <!-- ホーム（初期画面。src/ui/home.ts）：入口は クレーンゲーム・メダルゲーム・ビデオゲーム -->
@@ -137,9 +137,10 @@
         <button id="machine-open" class="machine-pick" type="button" aria-haspopup="dialog">
           <span class="pick-now"><small>いまの台</small><b class="pick-name"></b></span><small class="pick-note" hidden></small><span class="pick-change" aria-hidden="true">台を変える ▸</span>
         </button>
-        <!-- チャレンジモード（src/ui/challengeSheet.ts）：いまの面。押すとステージ選び -->
+        <button id="drill-exit" class="machine-pick" type="button" hidden><span class="pick-now"><small>一手練習・無料</small><b id="drill-count" class="pick-name">同じ配置から</b></span><span class="pick-change">本番へ戻る</span></button>
+        <!-- 詰めクレーン -->
         <button id="challenge-open" class="machine-pick ch-pick" type="button" aria-haspopup="dialog" hidden>
-          <span class="pick-now"><small id="ch-pick-stage"></small><b class="pick-name" id="ch-pick-label"></b></span><small class="pick-note" id="ch-pick-moves" hidden></small><span class="pick-change" aria-hidden="true">ステージ ▸</span>
+          <span class="pick-now"><small id="ch-pick-stage"></small><b class="pick-name" id="ch-pick-label"></b></span><small class="pick-note" id="ch-pick-moves" hidden></small><span class="pick-change" aria-hidden="true">問題 ▸</span>
         </button>
       </div>
       <div id="booths" role="group" aria-label="橋渡しのブースを移動" hidden>
@@ -147,7 +148,8 @@
         <button type="button" data-bay="1" aria-pressed="false"><span>B</span>右</button>
       </div>
       <div id="hook-modes" role="group" aria-label="フック設定を切り替える" hidden></div>
-      <button id="hook-stages" class="practice" type="button" aria-haspopup="dialog" hidden>チャレンジ</button>
+      <button id="hook-stages" class="practice" type="button" aria-haspopup="dialog" hidden>詰めクレーン</button>
+      <button id="bridge-normal" class="practice" type="button" hidden>通常台へ</button>
       <div id="toast" class="toast" role="status" aria-live="polite"></div>
       <div id="views" class="views" role="group" aria-label="視点"></div>
       <p class="drag-hint" id="drag-hint">ドラッグで回す・ピンチで拡大・2回タップで視点を戻す</p>
@@ -198,7 +200,7 @@
         </button>
         </div>
         <div class="pad-side pad-right">
-          <button id="staff" class="staff" type="button"><span>店員さん</span><small id="service" class="service" hidden></small></button>
+          <button id="staff" class="staff" type="button"><span id="staff-label">店員さん</span><small id="service" class="service" hidden></small></button>
           <output id="prize-count" class="prize-count" hidden aria-live="polite"></output>
           <button id="bet-open" class="deck-btn bet" type="button" hidden aria-label="1発に賭けるメダルの数を替える">BET 1枚</button>
           <button id="auto-open" class="deck-btn auto" type="button" hidden aria-pressed="false" aria-label="メダルを自動で入れる（もう一度押すと止まる）">オート</button>
@@ -214,6 +216,7 @@
       <h2 id="reveal-name"></h2>
       <p class="reveal-tries" id="reveal-tries" hidden></p>
       <p class="reveal-note" id="reveal-note"></p>
+      <button type="button" class="win-replay" id="reveal-review" hidden><svg class="ui-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8L16 12L10 16Z" fill="currentColor"/></svg>獲得の一手を見る</button>
       <p class="reveal-price">今日の買取 <strong id="reveal-price"></strong><span id="reveal-bonus" class="reveal-bonus"></span></p>
       <div class="sheet-actions">
         <button id="reveal-keep" class="primary" type="button">棚に飾る</button>
@@ -263,6 +266,7 @@
             <p id="room-series"></p>
             <h3 id="room-name"></h3>
             <p id="room-history"></p>
+            <button type="button" class="win-replay" id="room-review" hidden><svg class="ui-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8L16 12L10 16Z" fill="currentColor"/></svg>獲得の一手を見る</button>
           </div>
           <button id="room-star" type="button" aria-pressed="false"><svg class="ui-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.9 5.9 6.5 1-4.7 4.5 1.1 6.4-5.8-3-5.8 3 1.1-6.4-4.7-4.5 6.5-1Z"/></svg><span>推しにする</span></button>
         </div>
@@ -295,6 +299,11 @@
     <div id="book" class="book" hidden></div>
     <p class="shelf-note" id="shelf-note">買取価格は日替わりです。飾っている物は棚に戻すと売れます。</p>
   </dialog>
+  <dialog id="win-list" class="sheet" aria-labelledby="win-list-name">
+    <header><div><small>獲得リプレイ</small><h2 id="win-list-name"></h2></div>
+      <button type="button" id="win-list-close" aria-label="一覧を閉じる">閉じる</button></header>
+    <div id="win-list-items"></div>
+  </dialog>
 
   <dialog id="exchange" class="sheet" aria-labelledby="exchange-title">
     <div class="shelf-head">
@@ -310,7 +319,7 @@
     <p class="shelf-note">メダルはメダルゲームで増やせる。円には戻らない</p>
   </dialog>
 
-  <!-- チャレンジモード：ステージ選びと、クリアの札（中身は src/ui/challengeSheet.ts が作る） -->
+  <!-- 詰めクレーンの問題と結果（中身は src/ui/challengeSheet.ts が作る） -->
   <dialog id="challenge" class="sheet ch-sheet" aria-labelledby="ch-title"></dialog>
   <dialog id="ch-clear" class="sheet ch-clear" aria-labelledby="ch-clear-title"></dialog>
   <dialog id="machine-sheet" class="sheet" aria-labelledby="machine-title">
@@ -369,16 +378,21 @@
     <h3 id="touch-start" class="set-head" tabindex="-1">手ざわり</h3>
     <label class="check"><input id="feel-shake" type="checkbox" checked> 画面をゆらす<small>景品が落ちた時・大当たりの時</small></label>
     <label id="feel-buzz-row" class="check"><input id="feel-buzz" type="checkbox" checked> 振動<small>ボタン・当たり（Android）</small></label>
+    <h3 class="set-head" id="venue-title">お店の雰囲気</h3>
+    <div id="venue-options" role="group" aria-labelledby="venue-title"></div>
+    <p class="pm-note">ホームとクレーン売り場の照明を切り替えます。「周囲の台の音」がオンのときは、音の響きも変わります。</p>
     <h3 class="set-head">見た目</h3>
     <label class="check"><input id="arm-cover" type="checkbox" checked> アームのカバーを透明にする<small>2本アームの頭。中の歯車が見える</small></label>
     <div id="storage-start" tabindex="-1"></div>
     <section id="offline-sec" class="install-sec" aria-labelledby="offline-title" hidden>
       <h3 id="offline-title" class="set-head">オフラインプレイ</h3>
       <dl class="app-size">
-        <div><dt>アプリ容量</dt><dd id="app-size">約 24.3 MB</dd></div>
+        <div><dt>アプリ容量</dt><dd id="app-size">約 24.4 MB</dd></div>
         <div><dt>初回ダウンロード</dt><dd id="app-download">約 21.3 MB</dd></div>
       </dl>
       <p class="pm-note">ゲーム本体の目安です。端末での使用量はセーブデータやブラウザによって変わります。</p>
+      <p id="replay-usage" class="pm-note"></p>
+      <p class="pm-note">橋渡しとフックの獲得リプレイはこの端末に保存されます。景品を売ると録画も消えます。容量を超えると古い録画から消えます。</p>
       <p id="offline-status" class="pm-note" role="status"></p>
       <progress id="offline-progress" max="100" value="0" aria-label="オフライン用のデータを保存中" hidden></progress>
       <button id="offline-retry" class="chip" type="button" hidden>保存を再開</button>
@@ -476,12 +490,14 @@
       <li data-kinds="hook bridge tako plush"><b>「奥へ」を長押し</b><small>奥行きを合わせて離すと、自動で下がります。</small></li>
       <li data-kinds="rod"><b>「奥へ」を長押し</b><small>「真上」の視点で棒と穴の中心を合わせて離します。</small></li>
       <li data-kinds="hook"><b>リングの下の縁を、フックの口へ</b><small>「横」で奥行き、「接写」で先端の向きを見よう。リングが板で傾き、引き上げで掛かると景品が落ちます</small></li>
-      <li data-kinds="hook" data-mode="normal"><b>画面右上でフックを切り替え</b><small>動作が終わると無料で移動できます。チャレンジの記録は通常台と別に残ります</small></li>
+      <li data-kinds="hook" data-mode="normal"><b>画面右上でフックを切り替え</b><small>動作が終わると無料で移動できます。詰めクレーンの段位と手数は別に残ります</small></li>
       <li data-kinds="bridge" data-mode="normal"><b>A・B で隣に移動</b><small>手が終わったら移動できます。箱の位置は台ごとに残ります</small></li>
       <li data-kinds="bridge" data-mode="normal"><b>店内から選ぶ</b><small>遊びたいブースをタップ。移動は無料です</small></li>
       <li data-kinds="bridge"><b>アームで箱をずらして落とす</b><small>箱の位置は次の回に残る</small></li>
       <li data-kinds="bridge" data-mode="normal"><b>リプレイで直前の一手を確認</b><small>左爪か右爪を選び「接点へ」。水色は箱、オレンジはバーに当たった位置です</small></li>
-      <li data-kinds="hook bridge" data-mode="challenge"><b>取り出し口に届けばクリア</b><small>はじめてのクリアで賞金・手数がベストに残る</small></li>
+      <li data-kinds="hook bridge" data-mode="normal"><b>直前の配置から無料で練習</b><small>取れなかったらリプレイの「この一手を練習」へ。本番の配置と所持金はそのままです。</small></li>
+      <li data-kinds="hook bridge" data-mode="challenge"><b>規定手数以内で取ろう</b><small>同じ段の3問をクリアすると昇段。最高は十段。初クリアで賞金が出ます。景品は棚に入りません。</small></li>
+      <li data-kinds="hook" data-mode="challenge"><b>輪とフックの位置を確認</b><small>景品の置き方は通常台と同じ。金具の大きさと向きを見て、輪の振れを合わせます。</small></li>
       <li data-kinds="tako"><b>玉をすくって、赤い穴へ</b><small>赤い穴に止まれば当たり</small></li>
       <li data-kinds="plush"><b>1体つかんで、左手前の穴へ</b><small>重いところの近くをつかむ</small></li>
       <li data-kinds="rod"><b>棒が穴を通れば当たり</b><small>棒の揺れが収まるタイミングも見てみよう。</small></li>
@@ -591,7 +607,7 @@
     </header>
     <div class="review-stage">
       <div id="review-canvas" role="img" aria-label="前の手のアームと箱の動き"></div>
-      <span id="review-phase"></span>
+      <span id="review-phase"></span><span id="review-support" hidden></span>
       <div class="review-hits" aria-hidden="true"><span id="review-left"></span><span id="review-right"></span></div>
     </div>
     <section class="review-panel" aria-label="リプレイの操作">
@@ -607,8 +623,9 @@
         <div><dt>箱の左右移動</dt><dd id="review-x"></dd></div>
         <div><dt>箱の前後移動</dt><dd id="review-z"></dd></div>
       </dl>
+      <div id="review-moments" role="group" aria-label="見たい瞬間に移動"></div>
       <div class="review-ledger">
-        <div><i class="review-box"></i>箱<i class="review-bar"></i>バー</div>
+        <div><i class="review-box"></i><span id="review-a">箱</span><i class="review-bar"></i><span id="review-b">バー</span></div>
         <output id="review-time" for="review-seek" aria-live="off"></output>
       </div>
       <div class="review-rail">
@@ -622,6 +639,7 @@
         <button type="button" id="review-rate" aria-label="再生速度を変更"></button>
         <button type="button" id="review-hit">接点へ</button>
       </div>
+      <button type="button" id="review-practice" hidden>この一手を練習する <small>無料</small></button>
     </section>
   </dialog>
 
