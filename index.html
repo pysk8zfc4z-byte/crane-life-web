@@ -21,9 +21,9 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="クレーン生活">
-  <script type="module" crossorigin src="./assets/index-C3f_HL9T.js"></script>
+  <script type="module" crossorigin src="./assets/index-DH9wjZKy.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-CiDUmaFx.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-BszfGSiV.css">
 </head>
 <body>
   <!-- ホーム（初期画面。src/ui/home.ts）：入口は クレーンゲーム・メダルゲーム・ビデオゲーム -->
@@ -212,7 +212,9 @@
   <dialog id="reveal" class="sheet" aria-labelledby="reveal-name">
     <div class="reveal-card">
       <p class="reveal-kicker" id="reveal-kicker">ゲット！</p>
-      <div class="reveal-stage"><span class="reveal-rays" aria-hidden="true"></span><img id="reveal-art" alt="" width="200" height="280"></div>
+      <div class="reveal-stage"><span class="reveal-rays" aria-hidden="true"></span><img id="reveal-art" alt="" width="200" height="280">
+        <button type="button" id="reveal-sample" hidden>中身を見る</button>
+      </div>
       <h2 id="reveal-name"></h2>
       <p class="reveal-tries" id="reveal-tries" hidden></p>
       <p class="reveal-note" id="reveal-note"></p>
@@ -387,8 +389,8 @@
     <section id="offline-sec" class="install-sec" aria-labelledby="offline-title" hidden>
       <h3 id="offline-title" class="set-head">オフラインプレイ</h3>
       <dl class="app-size">
-        <div><dt>アプリ容量</dt><dd id="app-size">約 24.4 MB</dd></div>
-        <div><dt>初回ダウンロード</dt><dd id="app-download">約 21.3 MB</dd></div>
+        <div><dt>アプリ容量</dt><dd id="app-size">約 25.3 MB</dd></div>
+        <div><dt>初回ダウンロード</dt><dd id="app-download">約 22.3 MB</dd></div>
       </dl>
       <p class="pm-note">ゲーム本体の目安です。端末での使用量はセーブデータやブラウザによって変わります。</p>
       <p id="replay-usage" class="pm-note"></p>
@@ -496,7 +498,7 @@
       <li data-kinds="bridge"><b>アームで箱をずらして落とす</b><small>箱の位置は次の回に残る</small></li>
       <li data-kinds="bridge" data-mode="normal"><b>リプレイで直前の一手を確認</b><small>左爪か右爪を選び「接点へ」。水色は箱、オレンジはバーに当たった位置です</small></li>
       <li data-kinds="hook bridge" data-mode="normal"><b>直前の配置から無料で練習</b><small>取れなかったらリプレイの「この一手を練習」へ。本番の配置と所持金はそのままです。</small></li>
-      <li data-kinds="hook bridge" data-mode="challenge"><b>規定手数以内で取ろう</b><small>同じ段の3問をクリアすると昇段。最高は十段。初クリアで賞金が出ます。景品は棚に入りません。</small></li>
+      <li data-kinds="hook bridge" data-mode="challenge"><b>規定手数以内で取ろう</b><small>橋渡しとフックは各60問。同じ段の3問をクリアすると昇段。最高は二十段。初クリアで賞金が出ます。景品は棚に入りません。</small></li>
       <li data-kinds="hook" data-mode="challenge"><b>輪とフックの位置を確認</b><small>景品の置き方は通常台と同じ。金具の大きさと向きを見て、輪の振れを合わせます。</small></li>
       <li data-kinds="tako"><b>玉をすくって、赤い穴へ</b><small>赤い穴に止まれば当たり</small></li>
       <li data-kinds="plush"><b>1体つかんで、左手前の穴へ</b><small>重いところの近くをつかむ</small></li>
@@ -734,5 +736,22 @@
       setTimeout(function () { if (waiting()) text.textContent = '読み込みに時間がかかっています…'; }, 20000);
     })();
   </script>
+  <dialog class="sheet" id="prize-album" aria-labelledby="album-name">
+    <div class="album-print"></div>
+    <div class="album-info">
+      <div class="album-head">
+        <span id="album-series"></span>
+        <button type="button" class="chip" id="album-close" autofocus>閉じる</button>
+      </div>
+      <h2 id="album-name"></h2>
+      <p id="album-story"></p>
+      <div class="album-switch" role="group" aria-label="写真の切り替え">
+        <button type="button" id="album-figure"></button>
+        <button type="button" id="album-carton">箱絵</button>
+      </div>
+      <small id="album-size"></small>
+    </div>
+  </dialog>
+
 </body>
 </html>
