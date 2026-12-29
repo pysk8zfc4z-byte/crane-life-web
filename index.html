@@ -21,9 +21,9 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="クレーン生活">
-  <script type="module" crossorigin src="./assets/index-DH9wjZKy.js"></script>
+  <script type="module" crossorigin src="./assets/index-ClTrXoPo.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-BszfGSiV.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-DYevt-1k.css">
 </head>
 <body>
   <!-- ホーム（初期画面。src/ui/home.ts）：入口は クレーンゲーム・メダルゲーム・ビデオゲーム -->
@@ -137,7 +137,7 @@
         <button id="machine-open" class="machine-pick" type="button" aria-haspopup="dialog">
           <span class="pick-now"><small>いまの台</small><b class="pick-name"></b></span><small class="pick-note" hidden></small><span class="pick-change" aria-hidden="true">台を変える ▸</span>
         </button>
-        <button id="drill-exit" class="machine-pick" type="button" hidden><span class="pick-now"><small>一手練習・無料</small><b id="drill-count" class="pick-name">同じ配置から</b></span><span class="pick-change">本番へ戻る</span></button>
+        <button id="drill-exit" class="machine-pick" type="button" hidden><span class="pick-now"><small id="drill-label">一手練習・無料</small><b id="drill-count" class="pick-name">同じ配置から</b></span><span class="pick-change" id="drill-back">本番へ戻る</span></button>
         <!-- 詰めクレーン -->
         <button id="challenge-open" class="machine-pick ch-pick" type="button" aria-haspopup="dialog" hidden>
           <span class="pick-now"><small id="ch-pick-stage"></small><b class="pick-name" id="ch-pick-label"></b></span><small class="pick-note" id="ch-pick-moves" hidden></small><span class="pick-change" aria-hidden="true">問題 ▸</span>
@@ -157,6 +157,7 @@
       <button type="button" id="review-open" class="practice" aria-haspopup="dialog" aria-label="直前の一手をリプレイ" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/><path d="M10 8v9l7-4.5z" fill="currentColor" stroke="none"/></svg>リプレイ</button>
       <button id="practice-open" class="practice" type="button" hidden>練習</button>
       <button id="demo" class="practice demo" type="button" hidden>お手本</button>
+      <button id="lesson-open" class="practice demo" type="button" aria-haspopup="dialog" hidden>技別練習</button>
       <button id="timer-open" class="practice" type="button" hidden>目標 10.00秒</button>
       <output id="medal-gain" class="medal-gain" aria-hidden="true"></output>
       <div id="screen-flash" class="screen-flash" aria-hidden="true"></div>
@@ -389,7 +390,7 @@
     <section id="offline-sec" class="install-sec" aria-labelledby="offline-title" hidden>
       <h3 id="offline-title" class="set-head">オフラインプレイ</h3>
       <dl class="app-size">
-        <div><dt>アプリ容量</dt><dd id="app-size">約 25.3 MB</dd></div>
+        <div><dt>アプリ容量</dt><dd id="app-size">約 25.4 MB</dd></div>
         <div><dt>初回ダウンロード</dt><dd id="app-download">約 22.3 MB</dd></div>
       </dl>
       <p class="pm-note">ゲーム本体の目安です。端末での使用量はセーブデータやブラウザによって変わります。</p>
@@ -493,10 +494,12 @@
       <li data-kinds="rod"><b>「奥へ」を長押し</b><small>「真上」の視点で棒と穴の中心を合わせて離します。</small></li>
       <li data-kinds="hook"><b>リングの下の縁を、フックの口へ</b><small>「横」で奥行き、「接写」で先端の向きを見よう。リングが板で傾き、引き上げで掛かると景品が落ちます</small></li>
       <li data-kinds="hook" data-mode="normal"><b>画面右上でフックを切り替え</b><small>動作が終わると無料で移動できます。詰めクレーンの段位と手数は別に残ります</small></li>
+      <li data-kinds="bridge" data-mode="normal"><b>久山10と標準</b><small>右下の「久山10・設定」「標準・設定」を押し、「クレーン」でブースごとに選べます。久山10は下降中に右爪が手前へ。「店員さん」で箱の角度と奥行きを保ったまま平行移動できます。同じ設定の「バー」で手前2本を寄せる練習もできます。</small></li>
       <li data-kinds="bridge" data-mode="normal"><b>A・B で隣に移動</b><small>手が終わったら移動できます。箱の位置は台ごとに残ります</small></li>
       <li data-kinds="bridge" data-mode="normal"><b>店内から選ぶ</b><small>遊びたいブースをタップ。移動は無料です</small></li>
       <li data-kinds="bridge"><b>アームで箱をずらして落とす</b><small>箱の位置は次の回に残る</small></li>
-      <li data-kinds="bridge" data-mode="normal"><b>リプレイで直前の一手を確認</b><small>左爪か右爪を選び「接点へ」。水色は箱、オレンジはバーに当たった位置です</small></li>
+      <li data-kinds="bridge" data-mode="normal"><b>技別練習で狙い方を覚える</b><small>お手本で狙いを見て、同じ配置で挑戦。練習中は重心と支点を表示できます</small></li>
+      <li data-kinds="bridge" data-mode="normal"><b>リプレイで直前の一手を確認</b><small>左爪か右爪を選び「接点へ」。水色は箱、オレンジはバーの接点。「一手比較」で前回と比べられます</small></li>
       <li data-kinds="hook bridge" data-mode="normal"><b>直前の配置から無料で練習</b><small>取れなかったらリプレイの「この一手を練習」へ。本番の配置と所持金はそのままです。</small></li>
       <li data-kinds="hook bridge" data-mode="challenge"><b>規定手数以内で取ろう</b><small>橋渡しとフックは各60問。同じ段の3問をクリアすると昇段。最高は二十段。初クリアで賞金が出ます。景品は棚に入りません。</small></li>
       <li data-kinds="hook" data-mode="challenge"><b>輪とフックの位置を確認</b><small>景品の置き方は通常台と同じ。金具の大きさと向きを見て、輪の振れを合わせます。</small></li>
@@ -645,6 +648,18 @@
     </section>
   </dialog>
 
+  <dialog id="lessons" class="sheet" aria-labelledby="lesson-title">
+    <div class="shelf-head"><h2 id="lesson-title">技別練習</h2><b id="lesson-progress"></b><form method="dialog"><button class="chip">閉じる</button></form></div>
+    <p>専用の配置で何度でも一手ずつ練習できます。元の台はそのまま。練習は無料で、景品は棚に入りません。お手本は達成数に含みません。</p>
+    <div id="lesson-list"></div>
+  </dialog>
+  <dialog id="bridge-staff" class="sheet" aria-labelledby="staff-title">
+    <h2 id="staff-title">箱をどう動かしますか？</h2>
+    <button id="staff-center" type="button" class="primary">平行移動<small id="staff-offset"></small></button>
+    <button id="staff-reset" type="button">初期位置に戻す<small>傾きと向きも最初の状態に戻します</small></button>
+    <button id="staff-back" type="button" class="chip">このまま続ける</button>
+  </dialog>
+
   <dialog id="practice" class="sheet custom-sheet" aria-labelledby="practice-title">
     <!-- カスタム（2026-11-23 本人「カスタム画面は用途に合うようにUIやレイアウトを最適化してください」）：見本はいつも見える（スマホは上・PC は左）、組はタブで1つずつ、
          目盛りは − ＋ で細かく・変えた目盛りは色が変わり1つずつ初期に戻せる、反映は下にいつも出す -->
@@ -687,11 +702,21 @@
         </section>
         <section class="cs-group" data-group="bar" role="tabpanel" hidden>
           <p id="custom-box-note" class="cs-note"></p>
+          <label id="front-option" class="cs-power" hidden>
+            <input type="checkbox" id="practice-tight-front">
+            <span>手前の2本を寄せる<small>手前だけ同じ高さで、すき間を8mmに。外側の調整は奥の1本に効きます。</small></span>
+          </label>
           <div id="custom-bar" class="knobs"></div>
           <h3>滑り止め</h3>
           <div id="custom-grips" class="grips"></div>
         </section>
         <section class="cs-group" data-group="crane" role="tabpanel" hidden>
+          <h3>このブースの台 <small>通常とカスタムに共通</small></h3>
+          <div id="bridge-profiles" role="group" aria-label="橋渡し台のタイプ">
+            <button type="button" data-cabinet="10">久山10</button>
+            <button type="button" data-cabinet="classic">標準</button>
+          </div>
+          <p class="cs-note" id="bridge-profile-note"></p>
           <div id="custom-crane" class="knobs"></div>
           <p class="cs-note">カスタム中は「お手本」で自動の1手を見られる</p>
         </section>
