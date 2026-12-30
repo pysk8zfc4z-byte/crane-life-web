@@ -1,18 +1,19 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" class="opening-store">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-  <meta name="theme-color" content="#110c24">
+  <meta name="theme-color" content="#11273b">
   <title>クレーン生活</title>
   <!-- リンクを送った時の見出しと絵（LINE・X など。絵は公開先の絶対の URL が要る） -->
   <meta name="description" content="物理で動くクレーンゲーム。フック・橋渡し・ぬいぐるみ・メダル落とし・スロット・ボートレースなど。景品を取って、飾って、売って、また遊ぶ。">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="クレーン生活">
   <meta property="og:title" content="クレーン生活 — 物理で動くクレーンゲーム">
-  <meta property="og:description" content="フック・橋渡し・ぬいぐるみ・メダル落とし・スロット・ボートレースなど。景品を取って、飾って、売って、また遊ぶ。">
+  <meta property="og:description" content="橋渡しやぬいぐるみの台など、7種のクレーンゲームで景品を集めて部屋に飾ろう。メダルゲームやビデオゲームも遊べます。">
   <meta property="og:url" content="https://pysk8zfc4z-byte.github.io/crane-life-web/">
   <meta property="og:image" content="https://pysk8zfc4z-byte.github.io/crane-life-web/og.jpg">
+  <meta property="og:image:alt" content="クレーン生活の3本爪で黄色いひよこのぬいぐるみを持ち上げる場面">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -21,14 +22,14 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="クレーン生活">
-  <script type="module" crossorigin src="./assets/index-D2Rg_CN3.js"></script>
+  <script type="module" crossorigin src="./assets/index-BNxVqLic.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-DYevt-1k.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-HmZAcvQi.css">
 </head>
 <body>
   <!-- ホーム（初期画面。src/ui/home.ts）：入口は クレーンゲーム・メダルゲーム・ビデオゲーム -->
   <dialog id="home" class="home fs" aria-label="クレーン生活" data-panel="main">
-    <div class="home-sky" aria-hidden="true"><i class="home-aurora"></i><i class="home-floor"></i><i class="home-spark s1"></i><i class="home-spark s2"></i><i class="home-spark s3"></i><i class="home-spark s4"></i><i class="home-spark s5"></i></div>
+    <div class="home-sky" aria-hidden="true"></div>
     <section class="home-panel home-main">
       <header class="home-top">
         <button id="update-open" class="home-update" type="button" aria-haspopup="dialog" aria-controls="update">
@@ -42,10 +43,13 @@
         <button class="home-icon" type="button" data-act="settings" aria-label="設定"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Zm8.2 4.7-1.8-.3a6.6 6.6 0 0 1-.6 1.5l1 1.5-1.8 1.8-1.5-1a6.6 6.6 0 0 1-1.5.6l-.3 1.8h-2.6l-.3-1.8a6.6 6.6 0 0 1-1.5-.6l-1.5 1-1.8-1.8 1-1.5a6.6 6.6 0 0 1-.6-1.5l-1.8-.3v-2.6l1.8-.3c.1-.5.3-1 .6-1.5l-1-1.5 1.8-1.8 1.5 1c.5-.3 1-.5 1.5-.6l.3-1.8h2.6l.3 1.8c.5.1 1 .3 1.5.6l1.5-1 1.8 1.8-1 1.5c.3.5.5 1 .6 1.5l1.8.3v2.6Z"/></svg></button>
       </header>
       <div class="home-logo">
-        <p class="home-kicker"><span>NIGHT ARCADE</span></p>
-        <h1><span class="home-l1">クレーン</span><span class="home-l2">生活</span></h1>
-        <p class="home-sub" id="home-sub">物理で動く、夜のゲームセンター</p>
-        <p class="home-offline" id="home-offline" hidden></p>
+        <h1><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20627%20107'%3e%3ctitle%3eクレーン生活%3c/title%3e%3cdefs%3e%3cg%20id='sign'%3e%3crect%20x='5'%20y='5'%20width='104'%20height='91'%20rx='24'%20fill='%23ef3565'/%3e%3cpath%20d='M57%2014V31M35%2031H79L93%2057%2080%2073M35%2031%2021%2057%2034%2073'%20fill='none'%20stroke='white'%20stroke-width='8'%20stroke-linejoin='round'%20stroke-linecap='round'/%3e%3cpath%20d='M-15%20-14H-3V-3H3V-14H15V16H-15Z'%20transform='translate(57%2065)%20rotate(-13.75)'%20fill='%23ffe395'/%3e%3c/g%3e%3cg%20id='name'%20transform='matrix(1%200%20-.058%201%20124%2011)'%20stroke-linejoin='round'%20stroke-linecap='round'%3e%3cpath%20d='M6%2038C17%2030%2025%2019%2029%203L47%206%2044%2015H73C70%2054%2051%2071%2019%2078L10%2062C35%2058%2047%2048%2051%2032H35C31%2038%2025%2045%2018%2050Z'/%3e%3cpath%20d='M86%206H106V54C122%2049%20134%2038%20143%2020L157%2034C145%2057%20126%2072%2091%2076L86%2071Z'/%3e%3cpath%20d='M165%2031H234V50H165Z'/%3e%3cpath%20d='M253%206C262%209%20273%2014%20283%2021L272%2038C264%2031%20254%2025%20243%2021ZM246%2056C278%2053%20297%2040%20306%2011L322%2022C313%2054%20289%2072%20251%2076Z'/%3e%3cg%20class='life'%3e%3cpath%20d='M337%205L352%208%20350%2016H359V3H376V16H402V31H376V39H399V53H376V62H406V77H329V62H359V53H337V42L327%2035C332%2026%20336%2016%20337%205ZM346%2031L342%2039H359V31Z'%20fill-rule='evenodd'/%3e%3cpath%20d='M423%203L439%2013%20431%2026%20414%2016ZM420%2025L437%2034%20429%2047%20412%2037ZM425%2046L438%2055Q435%2067%20426%2079L413%2069Q421%2058%20425%2046ZM441%207Q470%207%20485%202L493%2015%20474%2018V25H495V39H474V44H491V79H476V76H455V79H440V44H458V39H437V25H458V20L444%2021ZM455%2057V63H476V57Z'%20fill-rule='evenodd'%20transform='translate(-10%200)%20scale(1.019%201)'/%3e%3c/g%3e%3c/g%3e%3c/defs%3e%3crect%20x='4'%20y='5'%20width='106'%20height='93'%20rx='25'%20fill='%23152747'%20stroke='%23152747'%20stroke-width='6'/%3e%3cuse%20href='%23sign'/%3e%3cuse%20href='%23name'%20stroke='%2311233e'%20stroke-width='8'%20transform='translate(0%204)'/%3e%3cuse%20href='%23name'%20stroke='%2311233e'%20stroke-width='6'/%3e%3cuse%20href='%23name'%20fill='%23fcfeff'%20stroke='%23fcfeff'%20stroke-width='1'/%3e%3csvg%20x='446'%20width='181'%20height='106'%20viewBox='446%200%20181%20106'%3e%3cuse%20href='%23name'%20fill='%2383ffef'%20stroke='%2383ffef'%20stroke-width='1'/%3e%3c/svg%3e%3c/svg%3e" alt="クレーン生活" width="627" height="107" draggable="false"></h1>
+        <div class="home-sign">
+          <span class="home-venue"><svg class="ui-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><span id="venue-name">本店</span></span>
+          <p class="home-sub" id="home-sub" lang="en">CRANE LIFE</p>
+          <p class="home-offline" id="home-offline" hidden></p>
+          <p id="wallet-state" role="status" hidden>所持金・景品は未保存</p>
+        </div>
       </div>
       <button type="button" class="home-feature" hidden>
         <span class="feature-art" aria-hidden="true"></span>
@@ -103,6 +107,13 @@
     </section>
   </dialog>
 
+  <dialog id="opening" aria-labelledby="opening-name" aria-describedby="opening-status">
+    <span class="gate-mark" aria-hidden="true"></span>
+    <h2 id="opening-name">開店準備中</h2>
+    <progress id="opening-progress" aria-label="準備の進み具合"></progress>
+    <p id="opening-status" role="status">景品とゲームを読み込んでいます</p>
+    <form method="dialog"><button class="chip" type="submit">選び直す</button></form>
+  </dialog>
   <dialog id="play-guide" class="sheet" aria-labelledby="guide-title">
     <div class="shelf-head"><h2 id="guide-title">遊び方と料金</h2><form method="dialog"><button class="chip">閉じる</button></form></div>
     <p id="guide-bonus"></p>
@@ -129,7 +140,9 @@
 
     <main id="stage" class="stage">
       <div id="loading" class="loading" role="status">
-        <span class="spinner" aria-hidden="true"></span><span id="loading-text">台を準備中…</span>
+        <img class="gate-logo" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20627%20107'%3e%3ctitle%3eクレーン生活%3c/title%3e%3cdefs%3e%3cg%20id='sign'%3e%3crect%20x='5'%20y='5'%20width='104'%20height='91'%20rx='24'%20fill='%23ef3565'/%3e%3cpath%20d='M57%2014V31M35%2031H79L93%2057%2080%2073M35%2031%2021%2057%2034%2073'%20fill='none'%20stroke='white'%20stroke-width='8'%20stroke-linejoin='round'%20stroke-linecap='round'/%3e%3cpath%20d='M-15%20-14H-3V-3H3V-14H15V16H-15Z'%20transform='translate(57%2065)%20rotate(-13.75)'%20fill='%23ffe395'/%3e%3c/g%3e%3cg%20id='name'%20transform='matrix(1%200%20-.058%201%20124%2011)'%20stroke-linejoin='round'%20stroke-linecap='round'%3e%3cpath%20d='M6%2038C17%2030%2025%2019%2029%203L47%206%2044%2015H73C70%2054%2051%2071%2019%2078L10%2062C35%2058%2047%2048%2051%2032H35C31%2038%2025%2045%2018%2050Z'/%3e%3cpath%20d='M86%206H106V54C122%2049%20134%2038%20143%2020L157%2034C145%2057%20126%2072%2091%2076L86%2071Z'/%3e%3cpath%20d='M165%2031H234V50H165Z'/%3e%3cpath%20d='M253%206C262%209%20273%2014%20283%2021L272%2038C264%2031%20254%2025%20243%2021ZM246%2056C278%2053%20297%2040%20306%2011L322%2022C313%2054%20289%2072%20251%2076Z'/%3e%3cg%20class='life'%3e%3cpath%20d='M337%205L352%208%20350%2016H359V3H376V16H402V31H376V39H399V53H376V62H406V77H329V62H359V53H337V42L327%2035C332%2026%20336%2016%20337%205ZM346%2031L342%2039H359V31Z'%20fill-rule='evenodd'/%3e%3cpath%20d='M423%203L439%2013%20431%2026%20414%2016ZM420%2025L437%2034%20429%2047%20412%2037ZM425%2046L438%2055Q435%2067%20426%2079L413%2069Q421%2058%20425%2046ZM441%207Q470%207%20485%202L493%2015%20474%2018V25H495V39H474V44H491V79H476V76H455V79H440V44H458V39H437V25H458V20L444%2021ZM455%2057V63H476V57Z'%20fill-rule='evenodd'%20transform='translate(-10%200)%20scale(1.019%201)'/%3e%3c/g%3e%3c/g%3e%3c/defs%3e%3crect%20x='4'%20y='5'%20width='106'%20height='93'%20rx='25'%20fill='%23152747'%20stroke='%23152747'%20stroke-width='6'/%3e%3cuse%20href='%23sign'/%3e%3cuse%20href='%23name'%20stroke='%2311233e'%20stroke-width='8'%20transform='translate(0%204)'/%3e%3cuse%20href='%23name'%20stroke='%2311233e'%20stroke-width='6'/%3e%3cuse%20href='%23name'%20fill='%23fcfeff'%20stroke='%23fcfeff'%20stroke-width='1'/%3e%3csvg%20x='446'%20width='181'%20height='106'%20viewBox='446%200%20181%20106'%3e%3cuse%20href='%23name'%20fill='%2383ffef'%20stroke='%2383ffef'%20stroke-width='1'/%3e%3c/svg%3e%3c/svg%3e" alt="クレーン生活" width="627" height="107">
+        <span class="gate-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span id="loading-text">開店準備中</span>
         <button id="loading-retry" class="chip" type="button" hidden>もう一度開く</button>
       </div>
       <div class="machine-bar">
@@ -152,6 +165,12 @@
       <button id="bridge-normal" class="practice" type="button" hidden>通常台へ</button>
       <div id="toast" class="toast" role="status" aria-live="polite"></div>
       <div id="views" class="views" role="group" aria-label="視点"></div>
+      <button id="view-open" type="button" aria-label="集中表示" aria-pressed="false" title="台の上のボタンを隠す">
+        <svg viewBox="0 0 24 24" class="ui-symbol" aria-hidden="true">
+          <path class="open-frame" d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/>
+          <path class="close-frame" d="M9 3v6H3m12-6v6h6M9 21v-6H3m12 0h-6v6"/>
+        </svg><span>集中</span>
+      </button>
       <p class="drag-hint" id="drag-hint">ドラッグで回す・ピンチで拡大・2回タップで視点を戻す</p>
       <button id="help-open" class="help" type="button" aria-label="遊び方">？</button>
       <button type="button" id="review-open" class="practice" aria-haspopup="dialog" aria-label="直前の一手をリプレイ" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/><path d="M10 8v9l7-4.5z" fill="currentColor" stroke="none"/></svg>リプレイ</button>
@@ -188,6 +207,16 @@
           <div id="race-boats" class="race-boats" role="group" aria-label="単勝オッズ（押すと、その選手の目線）"></div>
         </div>
       </div>
+      <nav id="shop-nav" aria-label="店内の台を選ぶ" hidden></nav>
+      <section id="shop-counter" aria-label="両替機" hidden>
+        <div class="cash-label"><strong>両替機</strong><small>ゲーム内の所持金</small></div>
+        <div class="cash-status">
+          <b id="wallet-cash"></b>
+          <small id="bank-message" aria-live="polite"></small>
+        </div>
+        <button type="button" id="bank-use"></button>
+        <button type="button" id="shop-back">店内へ</button>
+      </section>
       <div class="pad">
         <output id="cost" class="pad-side cost" aria-label="1回で引かれる分"><small>1回</small><b id="cost-n">¥100</b></output>
         <div class="buttons">
@@ -201,6 +230,11 @@
         </button>
         </div>
         <div class="pad-side pad-right">
+          <button id="take-now" type="button" aria-label="取り出し口の景品を受け取る" hidden>
+            <svg viewBox="0 0 32 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+              <path d="m4 7 12-5 12 5-12 5zM5 8v9l11 5 11-5V8M16 13v9M10 5l12 5v4"/>
+            </svg><span>受け取る</span>
+          </button>
           <button id="staff" class="staff" type="button"><span id="staff-label">店員さん</span><small id="service" class="service" hidden></small></button>
           <output id="prize-count" class="prize-count" hidden aria-live="polite"></output>
           <button id="bet-open" class="deck-btn bet" type="button" hidden aria-label="1発に賭けるメダルの数を替える">BET 1枚</button>
@@ -212,18 +246,24 @@
 
   <dialog id="reveal" class="sheet" aria-labelledby="reveal-name">
     <div class="reveal-card">
-      <p class="reveal-kicker" id="reveal-kicker">ゲット！</p>
-      <div class="reveal-stage"><span class="reveal-rays" aria-hidden="true"></span><img id="reveal-art" alt="" width="200" height="280">
+      <div class="reveal-showcase">
+        <p class="reveal-kicker" id="reveal-kicker">ゲット！</p>
+        <div class="reveal-stage">
+          <span class="reveal-rays" aria-hidden="true"></span>
+          <img id="reveal-art" alt="" width="420" height="525">
+        </div>
         <button type="button" id="reveal-sample" hidden>中身を見る</button>
       </div>
-      <h2 id="reveal-name"></h2>
-      <p class="reveal-tries" id="reveal-tries" hidden></p>
-      <p class="reveal-note" id="reveal-note"></p>
-      <button type="button" class="win-replay" id="reveal-review" hidden><svg class="ui-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8L16 12L10 16Z" fill="currentColor"/></svg>獲得の一手を見る</button>
-      <p class="reveal-price">今日の買取 <strong id="reveal-price"></strong><span id="reveal-bonus" class="reveal-bonus"></span></p>
-      <div class="sheet-actions">
-        <button id="reveal-keep" class="primary" type="button">棚に飾る</button>
-        <button id="reveal-sell" class="secondary" type="button">すぐ売る</button>
+      <div class="reveal-info">
+        <h2 id="reveal-name"></h2>
+        <p class="reveal-note" id="reveal-note"></p>
+        <p class="reveal-tries" id="reveal-tries" hidden></p>
+        <button type="button" class="win-replay" id="reveal-review" hidden><svg class="ui-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8L16 12L10 16Z" fill="currentColor"/></svg>獲得の一手を見る</button>
+        <p class="reveal-price">今日の買取 <strong id="reveal-price"></strong><span id="reveal-bonus" class="reveal-bonus"></span></p>
+        <div class="sheet-actions">
+          <button id="reveal-keep" class="primary" type="button">棚に飾る</button>
+          <button id="reveal-sell" class="secondary" type="button">すぐ売る</button>
+        </div>
       </div>
     </div>
   </dialog>
@@ -258,7 +298,13 @@
         </div>
       </div>
       <div class="room-controls">
-        <p id="room-hint"></p>
+        <div class="room-guidance">
+          <p id="room-hint"></p>
+          <div id="room-package" role="group" aria-label="飾り方" hidden>
+            <button type="button" id="room-boxed" aria-pressed="true">箱入り</button>
+            <button type="button" id="room-bare" aria-pressed="false">本体</button>
+          </div>
+        </div>
         <div class="room-slots" role="group" aria-label="飾る場所">
           <button type="button" data-slot="0"></button>
           <button type="button" data-slot="1"></button>
@@ -368,6 +414,9 @@
     <label id="bridge-guide-row" class="check"><input id="bridge-guide" type="checkbox" checked> ①と②の合図音
       <small>ボタンを押したときに、方向ごとに違う電子音を鳴らす</small>
     </label>
+    <label id="timer-pulse-row" class="check"><input id="timer-pulse" type="checkbox" checked> 1秒ごとの動作音
+      <small>ぴったりストップの計測中に、小さく秒を刻む</small>
+    </label>
     <details class="race-levels">
       <summary>ボートレースの音量</summary>
       <div class="levels">
@@ -384,14 +433,25 @@
     <h3 class="set-head" id="venue-title">お店の雰囲気</h3>
     <div id="venue-options" role="group" aria-labelledby="venue-title"></div>
     <p class="pm-note">ホームとクレーン売り場の照明を切り替えます。「周囲の台の音」がオンのときは、音の響きも変わります。</p>
+    <h3 class="set-head" id="quality-title">クレーンの画質</h3>
+    <div id="quality-options" role="group" aria-labelledby="quality-title">
+      <button type="button" data-quality="economy"><b>省電力</b><small>負荷を軽く</small></button>
+      <button type="button" data-quality="normal"><b>標準</b><small>バランス重視</small></button>
+      <button type="button" data-quality="fine"><b>高精細</b><small>細部をくっきり</small></button>
+    </div>
+    <p class="pm-note">重いときは自動で画質を調整します。端末が熱くなるときは省電力を選んでください。景品の動きや取れやすさは変わりません。</p>
     <h3 class="set-head">見た目</h3>
-    <label class="check"><input id="arm-cover" type="checkbox" checked> アームのカバーを透明にする<small>2本アームの頭。中の歯車が見える</small></label>
+    <label class="check"><input id="arm-cover" type="checkbox" checked> アームのカバーを透明にする<small>2本アームと3本爪の中の歯車が見えます</small></label>
     <div id="storage-start" tabindex="-1"></div>
+    <section id="wallet-notice" class="install-sec" hidden>
+      <h3 class="set-head">この画面の所持金・景品は未保存です</h3>
+      <p class="pm-note">画面を閉じると今回の記録が消えることがあります。ブラウザの保存設定と端末の空き容量をご確認ください。保存できない間に別の画面で進めた記録は上書きしません。</p>
+    </section>
     <section id="offline-sec" class="install-sec" aria-labelledby="offline-title" hidden>
       <h3 id="offline-title" class="set-head">オフラインプレイ</h3>
       <dl class="app-size">
-        <div><dt>アプリ容量</dt><dd id="app-size">約 25.4 MB</dd></div>
-        <div><dt>初回ダウンロード</dt><dd id="app-download">約 22.3 MB</dd></div>
+        <div><dt>アプリ容量</dt><dd id="app-size">約 45.3 MB</dd></div>
+        <div><dt>初回ダウンロード</dt><dd id="app-download">約 41.7 MB</dd></div>
       </dl>
       <p class="pm-note">ゲーム本体の目安です。端末での使用量はセーブデータやブラウザによって変わります。</p>
       <p id="replay-usage" class="pm-note"></p>
@@ -405,6 +465,10 @@
       <p id="install-note" class="pm-note"></p>
       <button id="install" class="chip" type="button" hidden>ホーム画面に追加</button>
     </section>
+    <details id="credits">
+      <summary>制作情報とライセンス</summary>
+      <pre id="credits-body" tabindex="0" role="region" aria-label="制作情報とライセンスの本文"></pre>
+    </details>
     <section class="parental" aria-labelledby="pm-title">
       <h3 id="pm-title" class="set-head" tabindex="-1">保護者モード</h3>
       <p id="pm-status" class="pm-status"></p>
@@ -432,25 +496,6 @@
       </div>
       <p class="pm-note">忘れたらサイトのデータを消す（お金・景品も消える）</p>
     </section>
-  </dialog>
-
-  <dialog id="medal-debug" class="sheet medal-debug" aria-labelledby="md-title">
-    <div class="shelf-head"><h2 id="md-title">演出の確認（開発用）</h2><button id="md-close" class="chip" type="button">閉じる</button></div>
-    <p class="pm-note">押すと、抽選を通さずにその演出が保留に入る（メダルは減らない。払い出しはいつもどおり入る）</p>
-    <h3 class="set-head">すぐ出す</h3>
-    <div id="md-presets" class="md-grid"></div>
-    <h3 class="set-head">組み合わせ</h3>
-    <div class="md-form">
-      <label>結果<select id="md-digit"><option value="0">外れ</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option selected>7</option><option>8</option><option>9</option></select></label>
-      <label>リーチ<select id="md-reach"><option value="0">なし</option><option value="1">ノーマル</option><option value="2">スーパー</option><option value="3" selected>全回転</option><option value="4">フリーズ</option></select></label>
-      <label>保留の色<select id="md-hold"><option value="0">白</option><option value="1">青</option><option value="2">緑</option><option value="3">赤</option><option value="4">虹</option></select></label>
-      <label>もちねこ<select id="md-notice"><option value="0">動かない</option><option value="1">ゆれる</option><option value="2">はねる</option><option value="3">光って回る</option><option value="4">虹色</option></select></label>
-      <label>色玉<select id="md-color"><option value="0">青</option><option value="1">緑</option><option value="2">赤</option><option value="3" selected>金</option><option value="4">虹</option></select></label>
-      <label>連チャン<select id="md-chain"><option>1</option><option selected>2</option><option>3</option><option>5</option><option>8</option></select></label>
-      <label>JP<select id="md-jp"><option value="0">なし</option><option value="1">当たり</option><option value="2">外れ</option></select></label>
-      <label class="check"><input id="md-saki" type="checkbox"> 先バレ</label>
-    </div>
-    <div class="pm-actions"><button id="md-run" class="primary" type="button">この演出を出す</button></div>
   </dialog>
 
   <dialog id="update" class="sheet update-sheet" aria-labelledby="update-title">
@@ -487,24 +532,27 @@
          店のきまり（今日のサービス・買取）は、それぞれの画面（一言・棚）に出るので、ここには並べない。
          1 行目はお金（2026-12-03 コインの投入をやめた：遊ぶたびに所持金・メダルから引き、無くなるとそのままマイナス） -->
     <ol class="howto">
-      <li data-kinds="hook bridge tako plush rod timer" class="howto-fee"><b>通常1回 ¥100</b><small>無料サービスを先に使います。所持金が足りないと残高はマイナスになります。</small></li>
+      <li data-kinds="hook bridge tako plush rod timer" class="howto-fee" data-paid><b>通常1回 ¥100</b><small>無料サービスを先に使います。所持金が足りないと残高はマイナスになります。</small></li>
+      <li data-kinds="hook bridge" data-mode="practice" class="howto-fee"><b>無料練習</b><small>所持金も無料サービスも使いません。取った景品は棚に入らず、同じ台で繰り返し練習できます。</small></li>
       <li data-kinds="pusher tower croon slot race" class="howto-fee"><b>メダルで遊ぶ</b><small>不足時は無料サービス1回で10枚分。サービスがなければ残高はマイナスになります。</small></li>
       <li data-kinds="hook bridge tako plush rod"><b>「右へ」を長押し</b><small>押している間だけ動きます。横位置を合わせて離します。</small></li>
       <li data-kinds="hook bridge tako plush"><b>「奥へ」を長押し</b><small>奥行きを合わせて離すと、自動で下がります。</small></li>
       <li data-kinds="rod"><b>「奥へ」を長押し</b><small>「真上」の視点で棒と穴の中心を合わせて離します。</small></li>
       <li data-kinds="hook"><b>リングの下の縁を、フックの口へ</b><small>「横」で奥行き、「接写」で先端の向きを見よう。リングが板で傾き、引き上げで掛かると景品が落ちます</small></li>
       <li data-kinds="hook" data-mode="normal"><b>画面右上でフックを切り替え</b><small>動作が終わると無料で移動できます。詰めクレーンの段位と手数は別に残ります</small></li>
+      <li data-kinds="hook" data-hook-edit><b>「カスタム」で台を作る</b><small>トリプルをもとに、本数や並べ方をボタンで選べます。「詳細設定」で1本ずつ調整し、「真上」でドラッグすると自由に配置できます。</small></li>
+      <li data-kinds="hook" data-mode="practice" data-hook-edit><b>設定は3つまで保存</b><small>「保存して遊ぶ」で選んだ設定を使います。「トリプル」を押すと通常台に戻ります。</small></li>
       <li data-kinds="bridge" data-mode="normal"><b>実機風と標準</b><small>右下の「実機風・設定」「標準・設定」を押し、「クレーン」でブースごとに選べます。実機風は下降中に右爪が手前へ。「店員さん」で箱の角度と奥行きを保ったまま平行移動できます。同じ設定の「バー」で手前2本を寄せる練習もできます。</small></li>
       <li data-kinds="bridge" data-mode="normal"><b>A・B で隣に移動</b><small>手が終わったら移動できます。箱の位置は台ごとに残ります</small></li>
       <li data-kinds="bridge" data-mode="normal"><b>店内から選ぶ</b><small>遊びたいブースをタップ。移動は無料です</small></li>
-      <li data-kinds="bridge"><b>アームで箱をずらして落とす</b><small>箱の位置は次の回に残る</small></li>
+      <li data-kinds="bridge"><b>箱をずらして、バーの間へ</b><small>片方の爪をバーに乗せ、もう片方で箱の角を押す手もあります。箱の位置は次の回に残ります。</small></li>
       <li data-kinds="bridge" data-mode="normal"><b>技別練習で狙い方を覚える</b><small>お手本で狙いを見て、同じ配置で挑戦。練習中は重心と支点を表示できます</small></li>
-      <li data-kinds="bridge" data-mode="normal"><b>リプレイで直前の一手を確認</b><small>左爪か右爪を選び「接点へ」。水色は箱、オレンジはバーの接点。「一手比較」で前回と比べられます</small></li>
+      <li data-kinds="bridge" data-mode="normal"><b>リプレイで直前の一手を確認</b><small>「左爪」「右爪」で「接点へ」を押すと、水色は箱、オレンジはバーとの接点。「支点」で一時停止すると、奥と手前のバーが支える力の割合を表示。「一手比較」で前回と比べられます。</small></li>
       <li data-kinds="hook bridge" data-mode="normal"><b>直前の配置から無料で練習</b><small>取れなかったらリプレイの「この一手を練習」へ。本番の配置と所持金はそのままです。</small></li>
       <li data-kinds="hook bridge" data-mode="challenge"><b>規定手数以内で取ろう</b><small>橋渡しとフックは各60問。同じ段の3問をクリアすると昇段。最高は二十段。初クリアで賞金が出ます。景品は棚に入りません。</small></li>
       <li data-kinds="hook" data-mode="challenge"><b>輪とフックの位置を確認</b><small>景品の置き方は通常台と同じ。金具の大きさと向きを見て、輪の振れを合わせます。</small></li>
-      <li data-kinds="tako"><b>玉をすくって、赤い穴へ</b><small>赤い穴に止まれば当たり</small></li>
-      <li data-kinds="plush"><b>1体つかんで、左手前の穴へ</b><small>重いところの近くをつかむ</small></li>
+      <li data-kinds="tako"><b>二股の爪で玉をすくう</b><small>「横」で玉の山と爪の奥行きを合わせます。運んだ玉が赤い穴で止まれば当たりです。</small></li>
+      <li data-kinds="plush"><b>1体つかんで、左手前の穴へ</b><small>頭と胴のどちらが重そうか見て、持ち上げたときに傾く側へ狙いを寄せます。</small></li>
       <li data-kinds="rod"><b>棒が穴を通れば当たり</b><small>棒の揺れが収まるタイミングも見てみよう。</small></li>
       <li data-kinds="timer"><b>「スタート」で計り「ストップ」で止める</b><small>目標ぴったりで当たり（札で目標を変える。長いほどボーナス）</small></li>
       <li data-kinds="pusher"><b>「投入」でメダルを落とす</b><small>押しっぱなしで連射・「オート」で自動</small></li>
@@ -515,7 +563,8 @@
       <li data-kinds="slot"><b>「レバー」で回す（メダル3枚）</b><small>リプレイがそろうと次はタダ</small></li>
       <li data-kinds="slot"><b>「ストップ」で左から1つずつ止める</b><small>5本のラインのどれかにそろえばメダル</small></li>
       <li data-kinds="slot"><b>ランプが光ったらボーナス</b><small>7を3つでBIG・BARを3つでREG</small></li>
-      <li data-kinds="hook bridge tako plush rod timer"><b>光った取り出し口をタップ</b><small>集めた景品は部屋に飾れます。棚で保管したり売ったりもできます。</small></li>
+      <li data-kinds="hook bridge tako plush rod timer" data-mode="normal"><b>光った取り出し口をタップ</b><small>手元の「受け取る」でも取れます。景品は部屋に飾るか、棚に保管してあとで売ることもできます。</small></li>
+      <li data-kinds="hook bridge tako plush rod timer"><b>景品を近くで見る</b><small>プレイ画面で指を広げて拡大し、2本指で表示位置を動かせます。PCではホイールで拡大して Shift＋ドラッグ。視点を選び直すと元に戻ります。</small></li>
       <li data-kinds="race"><b>自分で走るなら「自分で操縦」</b><small>左右で向きを変え、減速しながら小さく回ります。マークを左に見て外側を通過します。</small></li>
       <li data-kinds="race"><b>「出走表」「直前情報」を見て予想</b><small>直前情報は展示航走（進入・ST・展示タイム）と、天候・風・波。迷ったら「予想屋」（100枚。当たるとは限らない）</small></li>
       <li data-kinds="race"><b>「投票」でオッズ表から選んで「購入」</b><small>買い方はボートレースと同じ（単勝・複勝・2連単・2連複・拡連複・3連単・3連複）。購入済みの買い目があれば、締切で自動出走</small></li>
@@ -527,8 +576,8 @@
     </ol>
     <div class="howto-more">
       <details data-kinds="plush"><summary>くわしく</summary><ul>
-        <li>1体ずつ重いところが違う</li>
-        <li>2本アームは前後も合わせる</li>
+        <li>2本アームは「横」で奥行きも合わせます。</li>
+        <li>3本爪は「真上」から爪の間に体が収まるか見てみましょう。</li>
       </ul></details>
       <details data-kinds="pusher"><summary>くわしく</summary><ul>
         <li>揃えばメダル5枚（金・虹の玉は14枚）。揃いやすさは 青＜緑＜赤＜金＜虹</li>
@@ -606,8 +655,11 @@
 
   <dialog id="review" aria-labelledby="review-title">
     <header>
-      <b id="review-bay"></b><h2 id="review-title">リプレイ</h2>
-      <span id="review-prize"></span>
+      <b id="review-bay"></b>
+      <div class="review-caption">
+        <h2 id="review-title">リプレイ<small id="review-example" hidden>お手本</small></h2>
+        <span id="review-prize"></span>
+      </div>
       <button type="button" id="review-close" autofocus>閉じる</button>
     </header>
     <div class="review-stage">
@@ -622,6 +674,7 @@
         <button type="button" data-lens-replay="side">横</button>
         <button type="button" data-lens-replay="left">左爪</button>
         <button type="button" data-lens-replay="right">右爪</button>
+        <button type="button" data-lens-replay="bearing" hidden>支点</button>
       </nav>
       <dl>
         <div><dt>箱の上がり幅</dt><dd id="review-lift"></dd></div>
@@ -660,6 +713,7 @@
     <button id="staff-back" type="button" class="chip">このまま続ける</button>
   </dialog>
 
+  <dialog id="hook-custom" class="sheet" aria-labelledby="hc-title"></dialog>
   <dialog id="practice" class="sheet custom-sheet" aria-labelledby="practice-title">
     <!-- カスタム（2026-11-23 本人「カスタム画面は用途に合うようにUIやレイアウトを最適化してください」）：見本はいつも見える（スマホは上・PC は左）、組はタブで1つずつ、
          目盛りは − ＋ で細かく・変えた目盛りは色が変わり1つずつ初期に戻せる、反映は下にいつも出す -->
@@ -762,18 +816,16 @@
     })();
   </script>
   <dialog class="sheet" id="prize-album" aria-labelledby="album-name">
+    <div class="album-head">
+      <span id="album-no"></span>
+      <span id="album-series"></span>
+      <button type="button" class="chip" id="album-close" autofocus>閉じる</button>
+    </div>
     <div class="album-print"></div>
     <div class="album-info">
-      <div class="album-head">
-        <span id="album-series"></span>
-        <button type="button" class="chip" id="album-close" autofocus>閉じる</button>
-      </div>
+      <div class="album-switch" role="group" aria-label="写真と立体の切り替え"></div>
       <h2 id="album-name"></h2>
       <p id="album-story"></p>
-      <div class="album-switch" role="group" aria-label="写真の切り替え">
-        <button type="button" id="album-figure"></button>
-        <button type="button" id="album-carton">箱絵</button>
-      </div>
       <small id="album-size"></small>
     </div>
   </dialog>
