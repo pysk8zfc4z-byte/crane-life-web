@@ -22,9 +22,9 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="クレーン生活">
-  <script type="module" crossorigin src="./assets/index-BNxVqLic.js"></script>
+  <script type="module" crossorigin src="./assets/index-DN5mbaaA.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-HmZAcvQi.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-D0fV2mZd.css">
 </head>
 <body>
   <!-- ホーム（初期画面。src/ui/home.ts）：入口は クレーンゲーム・メダルゲーム・ビデオゲーム -->
@@ -258,7 +258,7 @@
         <h2 id="reveal-name"></h2>
         <p class="reveal-note" id="reveal-note"></p>
         <p class="reveal-tries" id="reveal-tries" hidden></p>
-        <button type="button" class="win-replay" id="reveal-review" hidden><svg class="ui-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8L16 12L10 16Z" fill="currentColor"/></svg>獲得の一手を見る</button>
+        <button type="button" class="win-replay" id="reveal-review" hidden><svg class="ui-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8L16 12L10 16Z" fill="currentColor"/></svg>獲得リプレイ</button>
         <p class="reveal-price">今日の買取 <strong id="reveal-price"></strong><span id="reveal-bonus" class="reveal-bonus"></span></p>
         <div class="sheet-actions">
           <button id="reveal-keep" class="primary" type="button">棚に飾る</button>
@@ -315,7 +315,7 @@
             <p id="room-series"></p>
             <h3 id="room-name"></h3>
             <p id="room-history"></p>
-            <button type="button" class="win-replay" id="room-review" hidden><svg class="ui-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8L16 12L10 16Z" fill="currentColor"/></svg>獲得の一手を見る</button>
+            <button type="button" class="win-replay" id="room-review" hidden><svg class="ui-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8L16 12L10 16Z" fill="currentColor"/></svg>獲得リプレイ</button>
           </div>
           <button id="room-star" type="button" aria-pressed="false"><svg class="ui-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.9 5.9 6.5 1-4.7 4.5 1.1 6.4-5.8-3-5.8 3 1.1-6.4-4.7-4.5 6.5-1Z"/></svg><span>推しにする</span></button>
         </div>
@@ -455,7 +455,7 @@
       </dl>
       <p class="pm-note">ゲーム本体の目安です。端末での使用量はセーブデータやブラウザによって変わります。</p>
       <p id="replay-usage" class="pm-note"></p>
-      <p class="pm-note">橋渡しとフックの獲得リプレイはこの端末に保存されます。景品を売ると録画も消えます。容量を超えると古い録画から消えます。</p>
+      <p class="pm-note">獲得リプレイはこの端末に保存されます。景品を売ると録画も消えます。容量を超えると古い録画から消えます。保存した動画ファイルは残ります。</p>
       <p id="offline-status" class="pm-note" role="status"></p>
       <progress id="offline-progress" max="100" value="0" aria-label="オフライン用のデータを保存中" hidden></progress>
       <button id="offline-retry" class="chip" type="button" hidden>保存を再開</button>
@@ -828,6 +828,52 @@
       <p id="album-story"></p>
       <small id="album-size"></small>
     </div>
+  </dialog>
+
+  <dialog id="win-film" aria-labelledby="film-title">
+    <div id="film-capture" inert aria-hidden="true"></div>
+    <header>
+      <div><small id="film-machine"></small><h2 id="film-title">獲得リプレイ</h2></div>
+      <button type="button" id="film-analyse" hidden>一手を分析</button>
+      <button type="button" id="film-close" aria-label="リプレイを閉じる" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+      </button>
+    </header>
+    <div class="film-image">
+      <button id="film-clean" type="button" aria-label="映像だけを表示" aria-pressed="false">
+        <canvas id="film-canvas" width="720" height="1280"></canvas>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg>
+      </button>
+      <div class="film-status" role="status" id="film-status" hidden></div>
+    </div>
+    <footer>
+      <div id="film-parts" role="group" aria-label="動画の範囲" hidden>
+        <button type="button" id="film-first" aria-pressed="true">初手から</button>
+        <button type="button" id="film-last" aria-pressed="false">最後の一手</button>
+      </div>
+      <div class="film-seek">
+        <span id="film-current">0:00</span>
+        <input id="film-seek" type="range" aria-label="リプレイの再生位置" min="0" max="1000" step="1" value="0">
+        <span id="film-length">0:00</span>
+      </div>
+      <div class="film-tools">
+        <button type="button" id="film-play" aria-label="再生">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
+        </button>
+        <button type="button" id="film-speed">1×</button>
+        <button type="button" id="film-sound" aria-label="効果音" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><path class="film-on" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/><path class="film-off" d="m16 9 6 6m0-6-6 6"/></svg>
+        </button>
+        <div class="film-spacer"></div>
+        <button type="button" id="film-export" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h11v12H4zM15 10l6-3v10l-6-3"/></svg>動画を作る
+        </button>
+        <button type="button" id="film-cancel" hidden>作成を中止</button>
+        <button type="button" id="film-share" hidden>共有</button>
+        <a id="film-save" download hidden>動画を保存</a>
+      </div>
+      <p id="film-note" role="status"></p>
+    </footer>
   </dialog>
 
 </body>
