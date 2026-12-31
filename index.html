@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#11273b">
   <title>クレーン生活</title>
   <!-- リンクを送った時の見出しと絵（LINE・X など。絵は公開先の絶対の URL が要る） -->
-  <meta name="description" content="物理で動くクレーンゲーム。フック・橋渡し・ぬいぐるみ・メダル落とし・スロット・ボートレースなど。景品を取って、飾って、売って、また遊ぶ。">
+  <meta name="description" content="物理で動くクレーンゲーム。フック・橋渡し・ぬいぐるみ・メダル落とし・スロット・ボート競走など。景品を取って、飾って、売って、また遊ぶ。">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="クレーン生活">
   <meta property="og:title" content="クレーン生活 — 物理で動くクレーンゲーム">
@@ -22,9 +22,9 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="クレーン生活">
-  <script type="module" crossorigin src="./assets/index-D8kQBDwH.js"></script>
+  <script type="module" crossorigin src="./assets/index-3AXfylPK.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-DOtu5q6v.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-DH381B6j.css">
 </head>
 <body>
   <!-- ホーム（初期画面。src/ui/home.ts）：入口は クレーンゲーム・メダルゲーム・ビデオゲーム -->
@@ -185,7 +185,7 @@
       <div id="race-live" class="race-live" hidden aria-label="レースの順位"></div>
     </main>
 
-    <section id="race-console" class="race-console" aria-label="ボートレースの投票と結果" tabindex="0" hidden>
+    <section id="race-console" class="race-console" aria-label="ボート競走の投票と結果" tabindex="0" hidden>
       <div id="race-bet" class="race-bet" hidden></div>
       <section id="race-result" class="race-result" hidden aria-label="レース結果" aria-live="polite"></section>
     </section>
@@ -418,7 +418,7 @@
       <small>ぴったりストップの計測中に、小さく秒を刻む</small>
     </label>
     <details class="race-levels">
-      <summary>ボートレースの音量</summary>
+      <summary>ボート競走の音量</summary>
       <div class="levels">
         <label for="lv-engine">エンジン<small>船外機・加速</small></label><input id="lv-engine" data-race="engine" type="range" min="0" max="100">
         <label for="lv-water">水音<small>引き波・しぶき・風雨</small></label><input id="lv-water" data-race="water" type="range" min="0" max="100">
@@ -567,9 +567,9 @@
       <li data-kinds="hook bridge tako plush rod timer"><b>景品を近くで見る</b><small>プレイ画面で指を広げて拡大し、2本指で表示位置を動かせます。PCではホイールで拡大して Shift＋ドラッグ。視点を選び直すと元に戻ります。</small></li>
       <li data-kinds="race"><b>自分で走るなら「自分で操縦」</b><small>左右で向きを変え、減速しながら小さく回ります。マークを左に見て外側を通過します。</small></li>
       <li data-kinds="race"><b>「出走表」「直前情報」を見て予想</b><small>直前情報は展示航走（進入・ST・展示タイム）と、天候・風・波。迷ったら「予想屋」（100枚。当たるとは限らない）</small></li>
-      <li data-kinds="race"><b>「投票」でオッズ表から選んで「購入」</b><small>買い方はボートレースと同じ（単勝・複勝・2連単・2連複・拡連複・3連単・3連複）。購入済みの買い目があれば、締切で自動出走</small></li>
+      <li data-kinds="race"><b>「投票」でオッズ表から選んで「購入」</b><small>買い方は本物のボート競走と同じ（単勝・複勝・2連単・2連複・拡連複・3連単・3連複）。購入済みの買い目があれば、締切で自動出走</small></li>
       <li data-kinds="race"><b>「出走する」でスタート。3周で決着</b><small>「観戦のみ」なら購入は不要。速度は1〜3倍。自動・中継・全景のほか、後ろから追う「追走」と、目線で見る「選手」があります。艇番で対象を切り替え、目のマークで順位や実況を隠せます。</small></li>
-      <li data-kinds="race"><b>1周目の1マークに注目</b><small>差しを狙う艇が、まれにVモンキーかスコーピオンターンを繰り出します。技が決まっても、先頭を守れるかはその後の攻防次第です。</small></li>
+      <li data-kinds="race"><b>1周目の1マークに注目</b><small>差しを狙う艇が、まれにつむじターンかはねあげターンを繰り出します。技が決まっても、先頭を守れるかはその後の攻防次第です。</small></li>
       <li data-kinds="race"><b>「リプレイ」で勝負どころを見る</b><small>スリット・1マーク・先頭交代・ゴールから記録のある場面を選べます。バーを動かすと一時停止。「結果へ」で着順と払戻に戻れます。</small></li>
       <li data-kinds="race"><b>当たれば 賭けた枚数 × オッズ</b><small>フライングの番号を含む券は返還（そのまま戻る）。「成績」に的中率・回収率・選手別・モーター別</small></li>
       <li data-kinds="pusher tower croon slot race"><b>メダルは「交換所」で景品に</b><small>台から景品は出ない</small></li>
@@ -583,7 +583,7 @@
         <li>揃えばメダル5枚（金・虹の玉は14枚）。揃いやすさは 青＜緑＜赤＜金＜虹</li>
         <li>7で揃うと77%ループ、ほかの奇数は50%ループ</li>
         <li>保留は4つまで。色が強いほどチャンス（白→青→緑→赤→虹）</li>
-        <li>リーチは ノーマル→スーパー→全回転 の順に熱い。もちねこ・「キュイン」もチャンス</li>
+        <li>リーチは ノーマル→スーパー→全回転 の順に熱い。すずもち・「シャララン」もチャンス</li>
         <li>真ん中の金の門で入れるとチャッカー（抽選1回）</li>
         <li>ループが終わるとクルーンチャンス。JP の穴でジャックポット</li>
         <li>大メダル・カプセル・メダルタワーは、手前から落とすとメダル</li>
@@ -601,14 +601,14 @@
         <li>3段目の HOLD が埋まると、チャンスに入りやすい</li>
       </ul></details>
       <details data-kinds="race"><summary>くわしく</summary><ul>
-        <li>賭け方はボートレースと同じ 7 つ。単勝＝1着・複勝＝2着までに入る（6 艇なので 2 着まで）</li>
+        <li>賭け方は本物のボート競走と同じ 7 つ。単勝＝1着・複勝＝2着までに入る（6 艇なので 2 着まで）</li>
         <li>2連単＝1・2着を着順どおり（30 通り）・2連複＝1・2着の組（15 通り）</li>
         <li>拡連複（ワイド）＝3着までに入る 2匹。1 レースに当たりが 3 組ある</li>
         <li>3連単＝1・2・3着を着順どおり（120 通り）・3連複＝1・2・3着の組（20 通り）</li>
         <li>フォーメーション：1着・2着・3着の欄に好きなだけ印。1匹ずつなら 1点、1つの欄だけ 1匹にすれば「流し」</li>
         <li>ボックス：選んだ匹の全部の組。3連単は 3匹で 6点・4匹で 24点、3連複は 4匹で 4点</li>
         <li>賭けるメダル＝点数 × 1点の枚数。結果の札に、勝式ごとの当たりの組とオッズが出る</li>
-        <li>走り方はボートレース。出走すると、6 艇がいっせいにピットを飛び出し、ブイを回ってコースを取り合う（待機行動）。内の艇はそのまま線へ向き、外の艇は後ろへ引いて助走の距離を取る。ふつう内の 3 艇はスロー（線の近くから）、外の 3 艇はダッシュ（後ろから助走して、最高速で線を通る）</li>
+        <li>走り方は本物のボート競走と同じ。出走すると、6 艇がいっせいにピットを飛び出し、ブイを回ってコースを取り合う（待機行動）。内の艇はそのまま線へ向き、外の艇は後ろへ引いて助走の距離を取る。ふつう内の 3 艇はスロー（線の近くから）、外の 3 艇はダッシュ（後ろから助走して、最高速で線を通る）</li>
         <li>進入：8 割は番号どおり（枠なり）。外の番号が内のコースを取りに動く（前付け。内は助走が短くなる）・隣の内へ割り込む・ピット離れで遅れて一番外へ回される、がどの艇にも起こる。「123/456」は内からの並びで、/ の左がスロー。内のコースほど有利</li>
         <li>風：追い風は 1 コースが 1 マークで流れて、差されやすい。向かい風はスローの助走が伸びず、ダッシュのコースに向く。横風は ST がばらつく</li>
         <li>水面：波が高い・うねり・雨の日は、ターンで流れやすく転びやすい＝1 コースが少し勝ちにくい。1 日 12 レースで、1〜4R はデイ・5〜8R は夕方・9〜12R はナイター。天気と潮は 1 日（1 節）で決まる</li>
@@ -623,7 +623,7 @@
         <li>得意：逃げ＝スタートが速い・先行＝釣り合い・差し＝ターンがうまい・追込＝直線が伸びる</li>
         <li>調子は 絶好調・好調・ふつう・不調。毎レース変わる</li>
         <li>オッズは、同じ出走表を何千回も走らせた確率から決まる。結果は毎回ほんとうに走って決まる</li>
-        <li>10レースごとに「もちねこカップ」：調子の差が大きく、荒れやすい</li>
+        <li>10レースごとに「すずもちカップ」：調子の差が大きく、荒れやすい</li>
       </ul></details>
       <details data-kinds="slot"><summary>くわしく</summary><ul>
         <li>有効ラインは 5 本（中・上・下・斜め 2 本）。同じ絵が 3 つ並べば役</li>
