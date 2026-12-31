@@ -22,9 +22,9 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="クレーン生活">
-  <script type="module" crossorigin src="./assets/index-D1kx42UY.js"></script>
+  <script type="module" crossorigin src="./assets/index-CZ-c5D3K.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-D0fV2mZd.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-DOtu5q6v.css">
 </head>
 <body>
   <!-- ホーム（初期画面。src/ui/home.ts）：入口は クレーンゲーム・メダルゲーム・ビデオゲーム -->
@@ -647,7 +647,7 @@
       <details data-kinds="slot" id="slot-reels-box"><summary>リール配列</summary><p class="reels-note">上が次に下りてくるコマ。止まった時の上・中・下も、この並びのとおり</p><div id="slot-reels" class="reels-chart"></div></details>
     </div>
     <ul class="howto-notes">
-      <li data-kinds="hook bridge tako plush rod timer">景品が引っかかったら「店員さんを呼ぶ」（無料）</li>
+      <li data-kinds="hook bridge tako plush rod timer" data-mode="normal">「店員さん」で景品を元の位置に戻すか、この台の別の景品を選んで交換できます（無料）</li>
       <li data-kinds="hook bridge tako plush rod timer" data-mode="normal">外れ8回で1回サービス（ボタンの下の丸）</li>
     </ul>
     <p class="version" id="version"></p>
@@ -707,10 +707,30 @@
     <div id="lesson-list"></div>
   </dialog>
   <dialog id="bridge-staff" class="sheet" aria-labelledby="staff-title">
-    <h2 id="staff-title">箱をどう動かしますか？</h2>
+    <h2 id="staff-title">店員さんにお願いする</h2>
     <button id="staff-center" type="button" class="primary">平行移動<small id="staff-offset"></small></button>
-    <button id="staff-reset" type="button">初期位置に戻す<small>傾きと向きも最初の状態に戻します</small></button>
+    <button id="staff-reset" type="button">初期位置に戻す<small id="staff-reset-note"></small></button>
+    <button id="staff-change" type="button" aria-haspopup="dialog">景品を選んで交換<small id="staff-current"></small></button>
     <button id="staff-back" type="button" class="chip">このまま続ける</button>
+  </dialog>
+  <dialog id="staff-prizes" class="sheet" aria-labelledby="staff-pick-title">
+    <div class="sp-head">
+      <div><span id="staff-machine"></span><h2 id="staff-pick-title">景品を選ぶ</h2></div>
+      <button type="button" id="staff-return" class="chip" autofocus>戻る</button>
+    </div>
+    <div class="sp-list">
+      <section id="staff-places" hidden>
+        <h3>どの子を替えますか？</h3>
+        <div id="staff-slots" role="group" aria-label="台にいるぬいぐるみ"></div>
+      </section>
+      <h3 id="staff-choose"></h3>
+      <div id="staff-grid" role="group" aria-labelledby="staff-choose"></div>
+    </div>
+    <div class="sp-foot">
+      <div id="staff-picked" aria-live="polite"></div>
+      <p id="staff-rule"></p>
+      <button type="button" class="primary" id="staff-confirm" disabled>この景品に交換</button>
+    </div>
   </dialog>
 
   <dialog id="hook-custom" class="sheet" aria-labelledby="hc-title"></dialog>
