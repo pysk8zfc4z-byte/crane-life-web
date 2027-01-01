@@ -137,6 +137,7 @@ Rapier の形状対と Parry の接触面を、可動時に再計算するよう
 位置を進める前にも摩擦を解くオプションをクレーン用に公開し、橋渡しに適用。
 現在の計算で使った接触点に限って荷重を通知。摩擦を含む力積と接線力の読み出しを追加。
 Rapier の JavaScript 互換版に改修した WebAssembly を圧縮して同梱。
+クレーン用に SIMD128 版と従来版を収録。ねじり摩擦の制限処理でゼロの符号を維持。
 メダル落としには未改変の計算を別インスタンスで使用。
 
 Modified by Crane Life. Parry 3D uses revised Voronoi simplex projections,
@@ -148,7 +149,9 @@ setter also updates fixed surfaces. Force events report each CCD pass's
 impulse divided by the full step duration. The crane binding exposes the
 pre-integration friction option, enabled on bridge boards. The Rapier JS compat
 module embeds the modified Wasm with gzip compression and restores the
-unmodified physics engine separately for the medal pusher.
+unmodified physics engine separately for the medal pusher. Crane physics
+includes a SIMD128 build with a signed-zero-preserving twist friction
+clamp and the original scalar build as a fallback.
 
 Apache-2.0 dependencies of the WebAssembly build
 approx v0.5.1, arrayvec v0.7.9, bitflags v2.13.3, bumpalo v3.20.4

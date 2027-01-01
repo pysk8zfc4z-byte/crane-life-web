@@ -11,4 +11,4 @@
 - 初回の読み込みや版の確認、更新には通信を使います。
 - [制作情報・ライセンス](https://pysk8zfc4z-byte.github.io/crane-life-web/credits.txt)
 
-source: `bf389b2`
+source: `6be3729`
